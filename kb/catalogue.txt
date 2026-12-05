@@ -1,0 +1,13 @@
+# Card catalogue: verified standard fees (from the product features document; fees exclude GST at 18%)
+Card | joining and annual fee | renewal waived on eligible spend in preceding year | positioning
+Freedom | 500 | 50,000 | low-cost first card, everyday CashPoints
+MoneyBack+ | 500 | 50,000 | affordable shopping and grocery rewards (CashPoints)
+Millennia | 1,000 | 1,00,000 | cashback on popular online brands
+PIXEL Go | 250 (lifetime-free campaign till 31 Dec 2026 if confirmed) | 50,000 | simple digital cashback, PayZapp
+PIXEL Play | 500 (lifetime-free campaign till 31 Dec 2026 if confirmed) | 1,00,000 | customisable merchant-pack cashback
+HDFC UPI RuPay | 99 | 25,000 | virtual RuPay for merchant QR payments, usually an add-on to an HDFC card
+Diners Club Privilege | 1,000 | 3,00,000 | dining, movies, occasional travel
+Regalia Gold | 2,500 | 4,00,000 | regular travel, lounges, milestones
+Diners Club Black Metal | 10,000 | 8,00,000 | frequent international travel, premium
+INFINIA Metal | 12,500 | 10,00,000 | invitation-only luxury travel and concierge
+For reward rates, merchants, eligibility and conditions use the retrieved knowledge base.

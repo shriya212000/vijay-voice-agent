@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vijay · AI Card Advisor</title>
+<meta name="description" content="Talk live to Vijay, an AI voice agent that recommends credit cards. Independent demo.">
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #14171c; --muted: #5d6675; --line: #e3e6eb;
+    --accent: #1f4fd1; --accent-ink: #ffffff; --agent: #eef2fd; --user: #f1f3f5;
+    --live: #12a150; --warn: #b54708; --danger: #c4302b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1115; --card: #171a21; --ink: #e9ecf1; --muted: #9aa3b2; --line: #272b35;
+      --accent: #6d93ff; --accent-ink: #0b0d12; --agent: #1b2440; --user: #20242d;
+      --live: #3ccf7d; --warn: #f0a35e; --danger: #ff6b63;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 40px; }
+  header h1 { font-size: 1.6rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); }
+  .notice { margin: 16px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--card); color: var(--muted); font-size: 0.88rem; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  button { font: inherit; border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; font-weight: 600; }
+  #start { background: var(--accent); color: var(--accent-ink); }
+  #end { background: transparent; color: var(--danger); border: 1px solid var(--line); }
+  #mute { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  button:disabled { opacity: .55; cursor: default; }
+  .status { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.95rem; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .dot.listening { background: var(--live); }
+  .dot.thinking { background: var(--warn); }
+  .dot.speaking { background: var(--accent); animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { transform: scale(1.5); opacity: .6; } }
+  .tips { margin: 14px 0 0; color: var(--muted); font-size: 0.9rem; }
+  .tips li { margin: 2px 0; }
+  #log { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; min-height: 120px; }
+  .msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; white-space: pre-wrap; word-wrap: break-word; }
+  .msg .who { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 2px; }
+  .agent { background: var(--agent); align-self: flex-start; }
+  .user { background: var(--user); align-self: flex-end; }
+  .empty { color: var(--muted); font-size: 0.92rem; }
+  footer { margin-top: 18px; color: var(--muted); font-size: 0.8rem; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Talk to Vijay</h1>
+    <p>An AI voice advisor that finds the right credit card for you, in English or Hindi.</p>
+  </header>
+
+  <div class="notice">
+    Independent demo built for an interview assignment. Not affiliated with or endorsed by HDFC Bank.
+    No real application or callback is created. Please don't share PAN, Aadhaar, OTP or card numbers.
+  </div>
+
+  <div class="panel">
+    <div class="controls">
+      <button id="start">Start call</button>
+      <button id="mute" class="hidden">Mute</button>
+      <button id="end" class="hidden">End call</button>
+      <div class="status"><span class="dot" id="dot"></span><span id="state">Not connected</span></div>
+    </div>
+    <ul class="tips">
+      <li>Allow microphone access when your browser asks.</li>
+      <li>Tell Vijay where you spend, roughly how much, and what you want: cashback, travel, no annual fee…</li>
+      <li>You can interrupt him any time, just start speaking.</li>
+    </ul>
+    <div id="log"><div class="empty" id="empty">The conversation transcript will appear here.</div></div>
+  </div>
+
+  <footer>Open-source stack: Whisper (speech-to-text), gpt-oss / Qwen (LLM), Piper (text-to-speech), LiveKit Agents (real-time voice).</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/livekit-client@2.24.1/dist/livekit-client.umd.js"></script>
+<script>
+const TOKEN_SERVER_ID = "hdfcsalesagent-vzhut0"; // LiveKit Cloud development token server
+const { Room, RoomEvent, Track } = LivekitClient;
+const $ = (id) => document.getElementById(id);
+let room = null, muted = false;
+const bubbles = new Map();
+
+function setState(text, cls) {
+  $("state").textContent = text;
+  $("dot").className = "dot " + (cls || "");
+}
+
+function bubble(id, who, isAgent) {
+  $("empty")?.remove();
+  let el = bubbles.get(id);
+  if (!el) {
+    el = document.createElement("div");
+    el.className = "msg " + (isAgent ? "agent" : "user");
+    el.innerHTML = `<span class="who">${who}</span><span class="text"></span>`;
+    $("log").appendChild(el);
+    bubbles.set(id, el);
+  }
+  return el.querySelector(".text");
+}
+
+async function start() {
+  $("start").disabled = true;
+  setState("Connecting…");
+  try {
+    // Call ticket from LiveKit Cloud's token server (no backend of our own needed)
+    const res = await fetch("https://cloud-api.livekit.io/api/v2/sandbox/connection-details", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Sandbox-ID": TOKEN_SERVER_ID },
+      body: JSON.stringify({ room_name: "vijay-" + Math.random().toString(36).slice(2, 10) }),
+    });
+    if (!res.ok) throw new Error("token request failed");
+    const details = await res.json();
+    const url = details.server_url, token = details.participant_token;
+
+    room = new Room({ adaptiveStream: true, dynacast: true });
+
+    room.on(RoomEvent.TrackSubscribed, (track) => {
+      if (track.kind === Track.Kind.Audio) document.body.appendChild(track.attach());
+    });
+    room.on(RoomEvent.ParticipantAttributesChanged, (changed, p) => {
+      const s = changed["lk.agent.state"];
+      if (!s) return;
+      const map = { listening: ["Listening…", "listening"], thinking: ["Thinking…", "thinking"],
+                    speaking: ["Vijay is speaking", "speaking"], initializing: ["Vijay is joining…", ""] };
+      const [t, c] = map[s] || [s, ""];
+      setState(t, c);
+    });
+    room.on(RoomEvent.Disconnected, () => endUi());
+
+    // Live transcripts for both sides (sent by the agent on the lk.transcription topic)
+    room.registerTextStreamHandler("lk.transcription", async (reader, info) => {
+      const isAgent = info.identity !== room.localParticipant.identity;
+      const seg = reader.info.attributes?.["lk.segment_id"] || reader.info.id;
+      const target = bubble(seg, isAgent ? "Vijay" : "You", isAgent);
+      if (isAgent) {
+        for await (const chunk of reader) { target.textContent += chunk; scroll(); }
+      } else {
+        target.textContent = await reader.readAll(); scroll();
+      }
+    });
+
+    await room.connect(url, token);
+    await room.startAudio();
+    $("start").classList.add("hidden");
+    $("end").classList.remove("hidden");
+    $("mute").classList.remove("hidden");
+    setState("Vijay is joining…");
+    try {
+      await room.localParticipant.setMicrophoneEnabled(true);
+    } catch (e) {
+      alert("Your microphone is blocked. Click the lock icon in the address bar, allow the microphone, then start a new call.");
+    }
+  } catch (e) {
+    console.error(e);
+    setState("Could not connect. Please check microphone permission and try again.");
+    $("start").disabled = false;
+  }
+}
+
+function scroll() { window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); }
+
+function endUi() {
+  setState("Call ended");
+  $("start").disabled = false;
+  $("start").textContent = "Start a new call";
+  $("start").classList.remove("hidden");
+  $("end").classList.add("hidden");
+  $("mute").classList.add("hidden");
+  document.querySelectorAll("audio").forEach((a) => a.remove());
+}
+
+$("start").onclick = start;
+$("end").onclick = async () => { await room?.disconnect(); endUi(); };
+$("mute").onclick = async () => {
+  muted = !muted;
+  await room.localParticipant.setMicrophoneEnabled(!muted);
+  $("mute").textContent = muted ? "Unmute" : "Mute";
+};
+</script>
+</body>
+</html>

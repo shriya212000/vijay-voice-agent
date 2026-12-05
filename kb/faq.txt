@@ -1,0 +1,578 @@
+HDFC retail cards | Customer FAQ
+Retrieval-ready question/answer chunks • 109 entries • use only verified terms
+G01 | Can I get a lifetime-free HDFC credit card?
+Answer: LTF means no joining or renewal membership fee under a confirmed offer. It does not mean zero interest or transaction charges. PIXEL Go/Play have a published acquisition campaign through 31 December 2026; confirm your offer. Other personalised LTF offers may exist; never assume them.
+Source: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Reviewed: 2026-12-04
+G02 | Is first-year-free the same as lifetime-free?
+Answer: No. First-year-free waives only the initial fee. Renewal may be charged unless waived by eligible spend or another verified offer.
+Source: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Reviewed: 2026-12-04
+G03 | Will my annual fee be refunded if I spend enough?
+Answer: The standard threshold normally waives the next renewal fee based on eligible spend in the preceding 12 months. It is not an unconditional refund of the joining fee.
+Source: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Reviewed: 2026-12-04
+G04 | What is GST on credit card charges?
+Answer: Applicable GST is additional to membership fees and taxable charges; the ordinary rate is 18%. Confirm the actual statement and fee disclosure.
+Source: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+G05 | Will I get a welcome gift on a free card?
+Answer: Not necessarily. Benefits conditional on actual membership-fee payment may not apply to preferential pricing.
+Source: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Reviewed: 2026-12-04
+G06 | Can you guarantee approval or credit limit?
+Answer: No. The demo only identifies a potential fit. HDFC determines approval and credit limit after formal checks.
+Source: https://www.hdfc.bank.in/credit-cards
+Reviewed: 2026-12-04
+G07 | What documents do I need?
+Answer: The bank may request identity, address and income evidence via its secure application process. Do not share PAN, Aadhaar, OTP, CVV or documents with this demo.
+Source: https://www.hdfc.bank.in/credit-cards
+Reviewed: 2026-12-04
+G08 | Will my credit score be checked?
+Answer: A formal application may involve a regulated credit bureau enquiry and underwriting. This demo does not access a bureau or check your score.
+Source: https://www.hdfc.bank.in/credit-cards
+Reviewed: 2026-12-04
+G09 | Do all purchases earn points?
+Answer: No. Card-specific merchant categories, transaction types, caps, rounding and exclusions apply. Cash advances, fees and certain transfers are not ordinary rewards purchases. Check the product terms.
+Source: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+G10 | What is the difference between CashPoints and cashback?
+Answer: CashPoints and reward points are units; their rupee redemption value depends on the card and redemption method. Cashback may be credited as redeemable points rather than automatically reducing a bill.
+Source: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+G11 | How do I redeem rewards?
+Answer: Use the applicable official channel such as MyCards, NetBanking, SmartBuy or PayZapp. Redemption options, thresholds, caps and fees vary by card.
+Source: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+G12 | Do reward points expire?
+Answer: Expiry and inactivity forfeiture depend on the product and current terms. Check the bank’s reward statement and applicable terms rather than assuming lifetime validity.
+Source: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+G13 | How much interest do HDFC cards charge?
+Answer: Most cards in this demo have 3.75% monthly nominal revolving finance charges (45% annual); INFINIA Metal and Diners Black Metal have 1.99% monthly (23.88% annual), before GST. Pay the full bill by the due date to avoid ordinary purchase interest, subject to conditions.
+Source: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+G14 | What if I pay only the minimum due?
+Answer: It is not full repayment. Finance charges can apply to unpaid balances and new purchases; paying the minimum does not preserve the interest-free period.
+Source: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+G15 | How long is the interest-free period?
+Answer: Usually 20–50 days depending on purchase and billing timing and full previous repayment. Cash withdrawals are not interest-free.
+Source: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+G16 | What are the late payment fees?
+Answer: For standard in-scope cards excluding INFINIA variants: INR 0 up to outstanding INR 100; then INR 100 (101–500), 500 (501–1,000), 600 (1,001–5,000), 750 (5,001–10,000), 900 (10,001–25,000), 1,100 (25,001–50,000), 1,300 (above 50,000), before taxes. Apply latest MITC.
+Source: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+G17 | Can I withdraw cash from an ATM?
+Answer: Eligible cards may allow cash withdrawals within a separately set limit. Standard charge is generally 2.5% or INR 500, whichever higher, with exceptions; finance charges start immediately. Avoid treating this as free cash.
+Source: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+G18 | What is forex markup?
+Answer: It is a fee for foreign-currency transactions. INFINIA Metal and Diners Black Metal list 2%; other variants differ. INR billing by overseas merchants can also attract DCC markup; current general MITC lists 1.75%.
+Source: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+G19 | Can I convert purchases to EMI?
+Answer: Eligible purchases may be converted through official channels. Check interest, processing fee, foreclosure fee and total repayment before accepting.
+Source: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+G20 | Can I pay rent, utilities or education fees?
+Answer: Some transactions may be permitted, but extra fees and reward exclusions/caps can apply. The general MITC lists rent fee of 1% capped at INR 4,999 per transaction; verify variant and transaction.
+Source: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+G21 | Can I send money to friends using credit card UPI?
+Answer: Credit-card UPI is for eligible merchant transactions, not unrestricted person-to-person transfers. A compatible RuPay credit card is required.
+Source: https://www.hdfc.bank.in/credit-cards/rupay-credit-card
+Reviewed: 2026-12-04
+G22 | Can I use my credit card abroad?
+Answer: Subject to network acceptance, enabled international controls, bank limits and applicable FX/DCC charges. Diners acceptance can differ by merchant.
+Source: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+G23 | Do all cards provide airport lounge access?
+Answer: No. Some offer conditional visits or vouchers, others premium access. Confirm specific card, prior spending period, network and guest terms.
+Source: https://www.hdfc.bank.in/credit-cards
+Reviewed: 2026-12-04
+G24 | Can I get an add-on card?
+Answer: Eligible primary cardholders may request add-on cards subject to bank terms; the general MITC lists add-on membership as lifetime-free. Shared limits and benefits depend on variant.
+Source: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+G25 | What if my card is lost or there is fraud?
+Answer: Immediately block via official HDFC channels and report suspicious transactions. Liability depends on reporting timing and applicable rules. Do not share OTP, PIN or CVV.
+Source: https://www.hdfc.bank.in/credit-cards
+Reviewed: 2026-12-04
+G26 | Can I close or upgrade a card?
+Answer: Use official HDFC servicing channels. Settle outstanding dues and review rewards and upgrade terms. An upgrade is not guaranteed.
+Source: https://www.hdfc.bank.in/credit-cards
+Reviewed: 2026-12-04
+G27 | Can I get a card if I am struggling to repay existing balances?
+Answer: A new card may worsen debt. This demo will not recommend additional borrowing in that situation; speak to the issuer about repayment options.
+Source: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+G28 | Can you submit an application or arrange a real callback?
+Answer: No. This is an independent demonstration, not connected to HDFC. You may choose simulated interest or navigate to the official bank website; no application or callback is actually initiated.
+Source: https://www.hdfc.bank.in/credit-cards
+Reviewed: 2026-12-04
+G29 | How did you get my phone number?
+Answer: This web demo does not use an outbound lead database. For a real call, ask the caller to identify the authorised lead source and verify the bank through official channels.
+Source: https://www.hdfc.bank.in/credit-cards
+Reviewed: 2026-12-04
+G30 | Can you tell me exactly how much I will save?
+Answer: Not in this qualitative MVP. Actual value depends on eligible spend, caps, redemptions, fees and repayment. Do not claim a guaranteed saving.
+Source: https://www.hdfc.bank.in/credit-cards
+Reviewed: 2026-12-04
+G31 | Why are co-branded cards not offered?
+Answer: This demo covers HDFC-owned retail product families only. Partner-specific co-branded cards and business cards are outside scope.
+Source: https://www.hdfc.bank.in/credit-cards
+Reviewed: 2026-12-04
+FREEDOM-01 | Who is Freedom best suited for?
+Answer: Low-cost first card with everyday CashPoints. This is qualitative suitability, not eligibility.
+Source: https://www.hdfc.bank.in/credit-cards/freedom-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+FREEDOM-02 | What are the joining fee, annual fee and waiver for Freedom?
+Answer: Standard joining/annual fee INR 500 plus GST; renewal waiver at INR 50,000 eligible preceding-year spend. Personalised pricing may differ; verify the written offer.
+Source: https://www.hdfc.bank.in/credit-cards/freedom-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+FREEDOM-03 | What rewards and benefits does Freedom provide?
+Answer: Selected merchants earn 10x CashPoints; fuel surcharge relief is limited to eligible INR 400–5,000 purchases, capped at INR 250 per statement.
+Source: https://www.hdfc.bank.in/credit-cards/freedom-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+FREEDOM-04 | What is eligibility for Freedom?
+Answer: Indian nationals; salaried 21–60, net monthly income > INR 12,000; self-employed 21–65, ITR > INR 6 lakh. Bank approval is required.
+Source: https://www.hdfc.bank.in/credit-cards/freedom-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+FREEDOM-05 | What are the limitations, exclusions and conditions of Freedom?
+Answer: CashPoint conversion, base rate and accelerated caps require confirmation from current reward terms.
+Source: https://www.hdfc.bank.in/credit-cards/freedom-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+FREEDOM-06 | What are the interest and forex charges on Freedom?
+Answer: Nominal monthly revolving finance rate 3.75% before GST; forex: 3.5% subject to MITC variant check. Refer to current applicable MITC and product offer.
+Source: https://www.hdfc.bank.in/credit-cards/freedom-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+FREEDOM-07 | How can I apply for Freedom?
+Answer: Use the official product page and follow its application/servicing route. No approval guarantee.
+Source: https://www.hdfc.bank.in/credit-cards/freedom-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+MONEYBACK_PLUS-01 | Who is MoneyBack+ best suited for?
+Answer: Affordable shopping and grocery rewards. This is qualitative suitability, not eligibility.
+Source: https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+MONEYBACK_PLUS-02 | What are the joining fee, annual fee and waiver for MoneyBack+?
+Answer: Standard joining/annual fee INR 500 plus GST; renewal waiver at INR 50,000 eligible preceding-year spend. Personalised pricing may differ; verify the written offer.
+Source: https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+MONEYBACK_PLUS-03 | What rewards and benefits does MoneyBack+ provide?
+Answer: 10x CashPoints (up to 2.5% value back) at Amazon, Flipkart, Swiggy, Reliance Smart SuperStore and BigBasket; 2 CashPoints per INR 200 on eligible other spend; INR 500 quarterly voucher at INR 50,000 eligible spend.
+Source: https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+MONEYBACK_PLUS-04 | What is eligibility for MoneyBack+?
+Answer: Indian nationals; salaried 21–60, net monthly income > INR 20,000; self-employed 21–65, ITR > INR 6 lakh. Bank approval is required.
+Source: https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+MONEYBACK_PLUS-05 | What are the limitations, exclusions and conditions of MoneyBack+?
+Answer: CashPoints are not rupees; verify current cap, redemption threshold and conversion before quantifying.
+Source: https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+MONEYBACK_PLUS-06 | What are the interest and forex charges on MoneyBack+?
+Answer: Nominal monthly revolving finance rate 3.75% before GST; forex: 3.5% subject to MITC variant check. Refer to current applicable MITC and product offer.
+Source: https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+MONEYBACK_PLUS-07 | How can I apply for MoneyBack+?
+Answer: Use the official product page and follow its application/servicing route. No approval guarantee.
+Source: https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+MILLENNIA-01 | Who is Millennia best suited for?
+Answer: Cashback on popular online brands without a co-brand commitment. This is qualitative suitability, not eligibility.
+Source: https://www.hdfc.bank.in/credit-cards/millennia-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+MILLENNIA-02 | What are the joining fee, annual fee and waiver for Millennia?
+Answer: Standard joining/annual fee INR 1,000 plus GST; renewal waiver at INR 100,000 eligible preceding-year spend. Personalised pricing may differ; verify the written offer.
+Source: https://www.hdfc.bank.in/credit-cards/millennia-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+MILLENNIA-03 | What rewards and benefits does Millennia provide?
+Answer: 5% eligible purchases at Amazon, Flipkart, Myntra, Tata CLiQ, Swiggy, Zomato, Uber, BookMyShow, Sony LIV and Cult.fit; 1% eligible other purchases. INR 1,000 voucher OR one domestic lounge visit after INR 1 lakh eligible calendar-quarter spend. Statement redemption 1 point = INR 1.
+Source: https://www.hdfc.bank.in/credit-cards/millennia-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+MILLENNIA-04 | What is eligibility for Millennia?
+Answer: Indian nationals; product page lists ages 21–40 for salaried and self-employed; salary > INR 35,000/month, ITR > INR 6 lakh/year. Verify any alternative offer route. Bank approval is required.
+Source: https://www.hdfc.bank.in/credit-cards/millennia-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+MILLENNIA-05 | What are the limitations, exclusions and conditions of Millennia?
+Answer: Verify reward caps, merchant coding and redemption conditions; no double counting voucher and lounge.
+Source: https://www.hdfc.bank.in/credit-cards/millennia-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+MILLENNIA-06 | What are the interest and forex charges on Millennia?
+Answer: Nominal monthly revolving finance rate 3.75% before GST; forex: 3.5% subject to MITC variant check. Refer to current applicable MITC and product offer.
+Source: https://www.hdfc.bank.in/credit-cards/millennia-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+MILLENNIA-07 | How can I apply for Millennia?
+Answer: Use the official product page and follow its application/servicing route. No approval guarantee.
+Source: https://www.hdfc.bank.in/credit-cards/millennia-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+PIXEL_GO-01 | Who is PIXEL Go best suited for?
+Answer: Simple digital cashback and PayZapp management. This is qualitative suitability, not eligibility.
+Source: https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+PIXEL_GO-02 | What are the joining fee, annual fee and waiver for PIXEL Go?
+Answer: Standard joining/annual fee INR 250 plus GST; renewal waiver at INR 50,000 eligible preceding-year spend. A published PIXEL LTF campaign through 31 Dec 2026 may override base fees if confirmed.
+Source: https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+PIXEL_GO-03 | What rewards and benefits does PIXEL Go provide?
+Answer: 1% eligible purchases and eligible UPI spend on RuPay; 5% eligible SmartBuy purchases. MITC base joining fee waiver: INR 10,000 in 90 days.
+Source: https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+PIXEL_GO-04 | What is eligibility for PIXEL Go?
+Answer: Indian nationals; salaried 21–60, monthly income INR 12,000; self-employed 21–65, ITR > INR 6 lakh. MITC restricts existing HDFC cardholders and former PIXEL cardholders. Bank approval is required.
+Source: https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+PIXEL_GO-05 | What are the limitations, exclusions and conditions of PIXEL Go?
+Answer: Current pricing page advertises zero joining/renewal fee acquisition offer through 31 Dec 2026; verify offer and customer-specific applicability. One PIXEL variant only.
+Source: https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+PIXEL_GO-06 | What are the interest and forex charges on PIXEL Go?
+Answer: Nominal monthly revolving finance rate 3.75% before GST; forex: 3.5%. Refer to current applicable MITC and product offer.
+Source: https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+PIXEL_GO-07 | How can I apply for PIXEL Go?
+Answer: Use the official product page and follow its application/servicing route. No approval guarantee.
+Source: https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+PIXEL_PLAY-01 | Who is PIXEL Play best suited for?
+Answer: Customisable merchant cashback and digital controls. This is qualitative suitability, not eligibility.
+Source: https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+PIXEL_PLAY-02 | What are the joining fee, annual fee and waiver for PIXEL Play?
+Answer: Standard joining/annual fee INR 500 plus GST; renewal waiver at INR 100,000 eligible preceding-year spend. A published PIXEL LTF campaign through 31 Dec 2026 may override base fees if confirmed.
+Source: https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+PIXEL_PLAY-03 | What rewards and benefits does PIXEL Play provide?
+Answer: 5% on two chosen packs: dining (BookMyShow/Zomato), travel (MakeMyTrip/Uber), grocery (Blinkit/Reliance Smart Bazaar), electronics (Croma/Reliance Digital), fashion (Nykaa/Myntra); 3% on chosen Amazon/Flipkart/PayZapp platform; 1% eligible other/UPI RuPay spends; 5% eligible SmartBuy. Base joining fee waiver INR 20,000 in 90 days.
+Source: https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+PIXEL_PLAY-04 | What is eligibility for PIXEL Play?
+Answer: Indian nationals; salaried 21–60, monthly income INR 25,000; self-employed 21–65, ITR > INR 6 lakh. MITC restricts existing HDFC cardholders and former PIXEL cardholders. Bank approval is required.
+Source: https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+PIXEL_PLAY-05 | What are the limitations, exclusions and conditions of PIXEL Play?
+Answer: Verify pack caps, redemption, acquisition offer (through 31 Dec 2026), and issuance route. FD-backed option exists; separate eligibility and collateral terms apply.
+Source: https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+PIXEL_PLAY-06 | What are the interest and forex charges on PIXEL Play?
+Answer: Nominal monthly revolving finance rate 3.75% before GST; forex: 3.5%. Refer to current applicable MITC and product offer.
+Source: https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+PIXEL_PLAY-07 | How can I apply for PIXEL Play?
+Answer: Use the official product page and follow its application/servicing route. No approval guarantee.
+Source: https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+UPI_RUPAY-01 | Who is HDFC UPI RuPay best suited for?
+Answer: Virtual RuPay for merchant QR payments, usually an additional card. This is qualitative suitability, not eligibility.
+Source: https://www.hdfc.bank.in/credit-cards/hdfc-bank-upi-rupay-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+UPI_RUPAY-02 | What are the joining fee, annual fee and waiver for HDFC UPI RuPay?
+Answer: Standard joining/annual fee INR 99 plus GST; renewal waiver at INR 25,000 eligible preceding-year spend. Personalised pricing may differ; verify the written offer.
+Source: https://www.hdfc.bank.in/credit-cards/hdfc-bank-upi-rupay-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+UPI_RUPAY-03 | What rewards and benefits does HDFC UPI RuPay provide?
+Answer: 3% CashPoints on eligible groceries, supermarket, dining and PayZapp; 2% utilities; 1% eligible other purchases. 1 CashPoint = INR 0.25 for statement redemption. From 1 Jan 2027 PayZapp 3% category is replaced by pharmacy.
+Source: https://www.hdfc.bank.in/credit-cards/hdfc-bank-upi-rupay-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+UPI_RUPAY-04 | What is eligibility for HDFC UPI RuPay?
+Answer: Existing eligible HDFC cardholder or bank-confirmed primary-card-plus-UPI issuance route; do not promise standalone issuance. Bank approval is required.
+Source: https://www.hdfc.bank.in/credit-cards/hdfc-bank-upi-rupay-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+UPI_RUPAY-05 | What are the limitations, exclusions and conditions of HDFC UPI RuPay?
+Answer: CashPoints percentages are not cashback percentages. Other-spend exclusions include rent, wallet loading, EMI, fuel, insurance and government. Verify caps; virtual only.
+Source: https://www.hdfc.bank.in/credit-cards/hdfc-bank-upi-rupay-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+UPI_RUPAY-06 | What are the interest and forex charges on HDFC UPI RuPay?
+Answer: Nominal monthly revolving finance rate 3.75% before GST; forex: Verify variant SOC. Refer to current applicable MITC and product offer.
+Source: https://www.hdfc.bank.in/credit-cards/hdfc-bank-upi-rupay-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+UPI_RUPAY-07 | How can I apply for HDFC UPI RuPay?
+Answer: Use the official product page and follow its application/servicing route. No approval guarantee.
+Source: https://www.hdfc.bank.in/credit-cards/hdfc-bank-upi-rupay-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+DINERS_PRIVILEGE-01 | Who is Diners Club Privilege best suited for?
+Answer: Dining, cinema and occasional travel privileges at moderate fees. This is qualitative suitability, not eligibility.
+Source: https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+DINERS_PRIVILEGE-02 | What are the joining fee, annual fee and waiver for Diners Club Privilege?
+Answer: Standard joining/annual fee INR 1,000 plus GST; renewal waiver at INR 300,000 eligible preceding-year spend. Personalised pricing may differ; verify the written offer.
+Source: https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+DINERS_PRIVILEGE-03 | What rewards and benefits does Diners Club Privilege provide?
+Answer: 4 RP per INR 200 eligible retail; 5x on Swiggy/Zomato orders (extra 4x capped at 2,500 RP/month); weekend ticket BOGO up to 2 free tickets/month, INR 250 each; INR 1,500 voucher at INR 1.5 lakh quarterly spend. Travel redemption INR 0.50/RP; statement INR 0.20/RP; catalogue up to INR 0.35/RP.
+Source: https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+DINERS_PRIVILEGE-04 | What is eligibility for Diners Club Privilege?
+Answer: Indian nationals; salaried 21–60, net monthly salary INR 35,000; self-employed 21–65, ITR > INR 6 lakh. Bank approval is required.
+Source: https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+DINERS_PRIVILEGE-05 | What are the limitations, exclusions and conditions of Diners Club Privilege?
+Answer: Two quarterly lounge visits advertised; confirm current spend qualification before promising. Diners acceptance varies. Welcome memberships conditional.
+Source: https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+DINERS_PRIVILEGE-06 | What are the interest and forex charges on Diners Club Privilege?
+Answer: Nominal monthly revolving finance rate 3.75% before GST; forex: 3.5% subject to MITC variant check. Refer to current applicable MITC and product offer.
+Source: https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+DINERS_PRIVILEGE-07 | How can I apply for Diners Club Privilege?
+Answer: Use the official product page and follow its application/servicing route. No approval guarantee.
+Source: https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+REGALIA_GOLD-01 | Who is Regalia Gold best suited for?
+Answer: Regular travel with tiered milestone benefits. This is qualitative suitability, not eligibility.
+Source: https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+REGALIA_GOLD-02 | What are the joining fee, annual fee and waiver for Regalia Gold?
+Answer: Standard joining/annual fee INR 2,500 plus GST; renewal waiver at INR 400,000 eligible preceding-year spend. Personalised pricing may differ; verify the written offer.
+Source: https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+REGALIA_GOLD-03 | What rewards and benefits does Regalia Gold provide?
+Answer: Product headline: 5 RP per INR 200 eligible retail, 5x at select fashion/electronics merchants; 3 domestic lounge visits per calendar quarter with INR 60,000 preceding-quarter eligible spend; INR 5,000 flight vouchers at INR 5 lakh and INR 7.5 lakh annual milestones. Travel redemption INR 0.50/RP; gold catalogue INR 0.65/RP.
+Source: https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+REGALIA_GOLD-04 | What is eligibility for Regalia Gold?
+Answer: Indian nationals; salaried 21–60, net monthly salary > INR 1 lakh government / > INR 1.5 lakh non-government; self-employed 21–65, ITR > INR 18 lakh. Bank approval is required.
+Source: https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+REGALIA_GOLD-05 | What are the limitations, exclusions and conditions of Regalia Gold?
+Answer: Page also displays older 4 RP/INR 200 and conflicting statement redemption INR 0.15 vs 0.20; do not quote these disputed fields until verified against latest terms. 50,000 RP statement-cycle earning cap advertised; overseas lounge terms require verification.
+Source: https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+REGALIA_GOLD-06 | What are the interest and forex charges on Regalia Gold?
+Answer: Nominal monthly revolving finance rate 3.75% before GST; forex: 2% (MITC grouping; confirm variant). Refer to current applicable MITC and product offer.
+Source: https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+REGALIA_GOLD-07 | How can I apply for Regalia Gold?
+Answer: Use the official product page and follow its application/servicing route. No approval guarantee.
+Source: https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+DINERS_BLACK_METAL-01 | Who is Diners Club Black Metal best suited for?
+Answer: High-spending frequent travellers with global lounge and premium benefits. This is qualitative suitability, not eligibility.
+Source: https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+DINERS_BLACK_METAL-02 | What are the joining fee, annual fee and waiver for Diners Club Black Metal?
+Answer: Standard joining/annual fee INR 10,000 plus GST; renewal waiver at INR 800,000 eligible preceding-year spend. Personalised pricing may differ; verify the written offer.
+Source: https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+DINERS_BLACK_METAL-03 | What rewards and benefits does Diners Club Black Metal provide?
+Answer: Unlimited participating domestic/global lounges for primary and add-on; 2% forex markup; up to 10x SmartBuy rewards; 10,000 bonus RP at INR 4 lakh eligible quarterly spend; 2x weekend dining at participating restaurants; six complimentary golf games per quarter.
+Source: https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+DINERS_BLACK_METAL-04 | What is eligibility for Diners Club Black Metal?
+Answer: Indian nationals; salaried 21–60, net monthly income > INR 2.5 lakh; self-employed 21–65, annual income > INR 30 lakh. Bank approval is required.
+Source: https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+DINERS_BLACK_METAL-05 | What are the limitations, exclusions and conditions of Diners Club Black Metal?
+Answer: Verify base accrual, redemption route and caps before quoting exact value; SmartBuy travel points cover up to 70% of booking. Diners network acceptance varies.
+Source: https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+DINERS_BLACK_METAL-06 | What are the interest and forex charges on Diners Club Black Metal?
+Answer: Nominal monthly revolving finance rate 1.99% before GST; forex: 2%. Refer to current applicable MITC and product offer.
+Source: https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+DINERS_BLACK_METAL-07 | How can I apply for Diners Club Black Metal?
+Answer: Use the official product page and follow its application/servicing route. No approval guarantee.
+Source: https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+INFINIA_METAL-01 | Who is INFINIA Metal best suited for?
+Answer: Invitation-only luxury travel and concierge. This is qualitative suitability, not eligibility.
+Source: https://www.hdfc.bank.in/credit-cards/infinia-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+INFINIA_METAL-02 | What are the joining fee, annual fee and waiver for INFINIA Metal?
+Answer: Standard joining/annual fee INR 12,500 plus GST; renewal waiver at INR 1,000,000 eligible preceding-year spend. Personalised pricing may differ; verify the written offer.
+Source: https://www.hdfc.bank.in/credit-cards/infinia-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+INFINIA_METAL-03 | What rewards and benefits does INFINIA Metal provide?
+Answer: 5 RP per INR 150 eligible spend; up to 10x SmartBuy; unlimited participating global lounges for primary/add-on; golf and concierge; 12,500 welcome RP conditional on fee realisation and activation.
+Source: https://www.hdfc.bank.in/credit-cards/infinia-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+INFINIA_METAL-04 | What is eligibility for INFINIA Metal?
+Answer: Invitation only; high spends alone do not qualify. Bank must confirm invitation and approval. Bank approval is required.
+Source: https://www.hdfc.bank.in/credit-cards/infinia-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+INFINIA_METAL-05 | What are the limitations, exclusions and conditions of INFINIA Metal?
+Answer: Verify redemption caps and route; product page advertises 150,000 RP/month cap for flights, hotels and miles. Welcome benefits may not apply to preferential pricing.
+Source: https://www.hdfc.bank.in/credit-cards/infinia-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+INFINIA_METAL-06 | What are the interest and forex charges on INFINIA Metal?
+Answer: Nominal monthly revolving finance rate 1.99% before GST; forex: 2%. Refer to current applicable MITC and product offer.
+Source: https://www.hdfc.bank.in/credit-cards/infinia-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+INFINIA_METAL-07 | How can I apply for INFINIA Metal?
+Answer: Use the official product page and follow its application/servicing route. Invitation must first be confirmed.
+Source: https://www.hdfc.bank.in/credit-cards/infinia-credit-card
+Pricing: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Charges: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+C01 | Millennia or MoneyBack+?
+Answer: Millennia suits customers wanting cashback at listed online brands; MoneyBack+ has a lower standard fee and merchant CashPoints. Compare merchant fit and fee tolerance, not the headline multiplier.
+Source: https://www.hdfc.bank.in/credit-cards/millennia-credit-card
+Reviewed: 2026-12-04
+C02 | PIXEL Go or PIXEL Play?
+Answer: Go offers simpler eligible cashback; Play allows selected merchant packs and platform rewards. Both are digital and have conditional LTF campaign pricing; verify issuance restrictions.
+Source: https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card
+Reviewed: 2026-12-04
+C03 | Regalia Gold or Diners Privilege?
+Answer: Regalia Gold targets regular travel and higher milestones; Privilege has a lower fee and dining/movie benefits. Verify lounge qualification, network and income requirements.
+Source: https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card
+Reviewed: 2026-12-04
+C04 | Diners Black Metal or INFINIA Metal?
+Answer: Both target premium travel; INFINIA is invitation-only, higher standard fee and luxury privileges. Diners Black Metal has high income criteria and network acceptance considerations.
+Source: https://www.hdfc.bank.in/credit-cards/infinia-credit-card
+Reviewed: 2026-12-04
+C05 | PIXEL RuPay or HDFC UPI RuPay?
+Answer: PIXEL RuPay supports merchant QR and digital cashback subject to PIXEL issuance restrictions. HDFC UPI RuPay is a virtual additional card route for eligible HDFC customers.
+Source: https://www.hdfc.bank.in/credit-cards/hdfc-bank-upi-rupay-credit-card
+Reviewed: 2026-12-04
+C06 | I already have an HDFC card; can I get PIXEL?
+Answer: The current consolidated MITC states existing HDFC credit cardholders cannot apply for PIXEL; current or former PIXEL holders also face restrictions. Confirm any revised official route before offering it.
+Source: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Reviewed: 2026-12-04
+C07 | Can I get INFINIA without an invitation?
+Answer: No direct offer should be promised. The catalogue states invitation only. Ask the bank about eligibility or explore another suitable card.
+Source: https://www.hdfc.bank.in/credit-cards/infinia-credit-card
+Reviewed: 2026-12-04
+C08 | What if I want lifetime-free and international lounge access?
+Answer: Do not promise a match. A verified personalised free premium offer may be possible, but if none is confirmed explain the trade-off and ask which requirement matters more.
+Source: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Reviewed: 2026-12-04

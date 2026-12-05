@@ -1,0 +1,11 @@
+# secrets
+.env
+# local environment and caches
+.venv/
+__pycache__/
+.cache/
+kb/index.npz
+# large / generated files
+voices/
+voice-test/
+leads.jsonl

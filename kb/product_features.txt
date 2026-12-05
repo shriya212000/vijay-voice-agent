@@ -1,0 +1,118 @@
+HDFC retail cards | Product features & SOC
+Reference for factual answers • 10 product families • curated from official sources
+Executive summary | Product scope and source hierarchy
+Ten currently marketed non-co-branded retail families form the MVP. Network variants are handled within the family; merchant offers are benefits, not co-brand issuance. Business, external co-brands and legacy cards are excluded. MITC lists UPI Mega Saver and PIXEL Times, but they are not in the main catalogue scope and are not enabled for recommendation.
+Source precedence: personalised written offer for fees; latest applicable MITC and effective product-specific terms for charges and benefits; product page for discovery. If sources conflict, do not quote the disputed field.
+Official catalogue: https://www.hdfc.bank.in/credit-cards
+Official consolidated MITC (Part I and PIXEL section): https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf
+Pricing and waivers: https://www.hdfc.bank.in/credit-cards/services/fee-waiver-condition
+Reviewed 4 Dec 2026. The web PDF text identified November 2026 v4.20, while screenshot rendering showed July v4.3; confirm the downloaded live version before production. The original PDF could not be downloaded in this environment; direct link supplied. This is a curated reference, not a substitute for the complete legal terms.
+Commercial overview | Membership fees and common conditions
+Freedom: standard INR 500 joining/annual fee; INR 50,000 eligible preceding-year spend for renewal waiver.
+MoneyBack+: standard INR 500 joining/annual fee; INR 50,000 eligible preceding-year spend for renewal waiver.
+Millennia: standard INR 1,000 joining/annual fee; INR 100,000 eligible preceding-year spend for renewal waiver.
+PIXEL Go: standard INR 250 joining/annual fee; INR 50,000 eligible preceding-year spend for renewal waiver.
+PIXEL Play: standard INR 500 joining/annual fee; INR 100,000 eligible preceding-year spend for renewal waiver.
+HDFC UPI RuPay: standard INR 99 joining/annual fee; INR 25,000 eligible preceding-year spend for renewal waiver.
+Diners Club Privilege: standard INR 1,000 joining/annual fee; INR 300,000 eligible preceding-year spend for renewal waiver.
+Regalia Gold: standard INR 2,500 joining/annual fee; INR 400,000 eligible preceding-year spend for renewal waiver.
+Diners Club Black Metal: standard INR 10,000 joining/annual fee; INR 800,000 eligible preceding-year spend for renewal waiver.
+INFINIA Metal: standard INR 12,500 joining/annual fee; INR 1,000,000 eligible preceding-year spend for renewal waiver.
+Fees exclude applicable GST (normally 18%). PIXEL Go/Play base fees are overridden only where a verified LTF offer applies. Published campaign ends 31 Dec 2026. First-year waiver and annual renewal waiver differ. Paid-fee welcome benefits can be unavailable under preferential pricing. Cash advances, balance transfers and other excluded transactions do not necessarily qualify for fee waiver. Never encourage extra spend solely to waive a fee.
+Freedom | Product fact sheet
+Positioning: Low-cost first card with everyday CashPoints.
+Standard joining/renewal fee: INR 500 + applicable GST. Renewal waiver: INR 50,000 eligible annual spend.
+Rewards and features: Selected merchants earn 10x CashPoints; fuel surcharge relief is limited to eligible INR 400–5,000 purchases, capped at INR 250 per statement.
+Published preliminary eligibility: Indian nationals; salaried 21–60, net monthly income > INR 12,000; self-employed 21–65, ITR > INR 6 lakh. Final approval and limit are bank decisions.
+Forex markup: 3.5% subject to MITC variant check. Revolving finance rate: 3.75% monthly (45.00% nominal annual), excluding GST, subject to applicable terms.
+Restrictions and unresolved fields: CashPoint conversion, base rate and accelerated caps require confirmation from current reward terms.
+Best fit: EVERYDAY, SHOPPING; avoid if mandatory preferences conflict.
+Sources: https://www.hdfc.bank.in/credit-cards/freedom-credit-card ; consolidated MITC and pricing page (above).
+MoneyBack+ | Product fact sheet
+Positioning: Affordable shopping and grocery rewards.
+Standard joining/renewal fee: INR 500 + applicable GST. Renewal waiver: INR 50,000 eligible annual spend.
+Rewards and features: 10x CashPoints (up to 2.5% value back) at Amazon, Flipkart, Swiggy, Reliance Smart SuperStore and BigBasket; 2 CashPoints per INR 200 on eligible other spend; INR 500 quarterly voucher at INR 50,000 eligible spend.
+Published preliminary eligibility: Indian nationals; salaried 21–60, net monthly income > INR 20,000; self-employed 21–65, ITR > INR 6 lakh. Final approval and limit are bank decisions.
+Forex markup: 3.5% subject to MITC variant check. Revolving finance rate: 3.75% monthly (45.00% nominal annual), excluding GST, subject to applicable terms.
+Restrictions and unresolved fields: CashPoints are not rupees; verify current cap, redemption threshold and conversion before quantifying.
+Best fit: EVERYDAY, SHOPPING; avoid if mandatory preferences conflict.
+Sources: https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card ; consolidated MITC and pricing page (above).
+Millennia | Product fact sheet
+Positioning: Cashback on popular online brands without a co-brand commitment.
+Standard joining/renewal fee: INR 1,000 + applicable GST. Renewal waiver: INR 100,000 eligible annual spend.
+Rewards and features: 5% eligible purchases at Amazon, Flipkart, Myntra, Tata CLiQ, Swiggy, Zomato, Uber, BookMyShow, Sony LIV and Cult.fit; 1% eligible other purchases. INR 1,000 voucher OR one domestic lounge visit after INR 1 lakh eligible calendar-quarter spend. Statement redemption 1 point = INR 1.
+Published preliminary eligibility: Indian nationals; product page lists ages 21–40 for salaried and self-employed; salary > INR 35,000/month, ITR > INR 6 lakh/year. Verify any alternative offer route. Final approval and limit are bank decisions.
+Forex markup: 3.5% subject to MITC variant check. Revolving finance rate: 3.75% monthly (45.00% nominal annual), excluding GST, subject to applicable terms.
+Restrictions and unresolved fields: Verify reward caps, merchant coding and redemption conditions; no double counting voucher and lounge.
+Best fit: SHOPPING, DINING, EVERYDAY; avoid if mandatory preferences conflict.
+Sources: https://www.hdfc.bank.in/credit-cards/millennia-credit-card ; consolidated MITC and pricing page (above).
+PIXEL Go | Product fact sheet
+Positioning: Simple digital cashback and PayZapp management.
+Standard joining/renewal fee: INR 250 + applicable GST. Renewal waiver: INR 50,000 eligible annual spend.
+Rewards and features: 1% eligible purchases and eligible UPI spend on RuPay; 5% eligible SmartBuy purchases. MITC base joining fee waiver: INR 10,000 in 90 days.
+Published preliminary eligibility: Indian nationals; salaried 21–60, monthly income INR 12,000; self-employed 21–65, ITR > INR 6 lakh. MITC restricts existing HDFC cardholders and former PIXEL cardholders. Final approval and limit are bank decisions.
+Forex markup: 3.5%. Revolving finance rate: 3.75% monthly (45.00% nominal annual), excluding GST, subject to applicable terms.
+Restrictions and unresolved fields: Current pricing page advertises zero joining/renewal fee acquisition offer through 31 Dec 2026; verify offer and customer-specific applicability. One PIXEL variant only.
+Best fit: EVERYDAY, UPI; avoid if mandatory preferences conflict.
+Sources: https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card ; consolidated MITC and pricing page (above).
+PIXEL Play | Product fact sheet
+Positioning: Customisable merchant cashback and digital controls.
+Standard joining/renewal fee: INR 500 + applicable GST. Renewal waiver: INR 100,000 eligible annual spend.
+Rewards and features: 5% on two chosen packs: dining (BookMyShow/Zomato), travel (MakeMyTrip/Uber), grocery (Blinkit/Reliance Smart Bazaar), electronics (Croma/Reliance Digital), fashion (Nykaa/Myntra); 3% on chosen Amazon/Flipkart/PayZapp platform; 1% eligible other/UPI RuPay spends; 5% eligible SmartBuy. Base joining fee waiver INR 20,000 in 90 days.
+Published preliminary eligibility: Indian nationals; salaried 21–60, monthly income INR 25,000; self-employed 21–65, ITR > INR 6 lakh. MITC restricts existing HDFC cardholders and former PIXEL cardholders. Final approval and limit are bank decisions.
+Forex markup: 3.5%. Revolving finance rate: 3.75% monthly (45.00% nominal annual), excluding GST, subject to applicable terms.
+Restrictions and unresolved fields: Verify pack caps, redemption, acquisition offer (through 31 Dec 2026), and issuance route. FD-backed option exists; separate eligibility and collateral terms apply.
+Best fit: SHOPPING, DINING, UPI, EVERYDAY; avoid if mandatory preferences conflict.
+Sources: https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card ; consolidated MITC and pricing page (above).
+HDFC UPI RuPay | Product fact sheet
+Positioning: Virtual RuPay for merchant QR payments, usually an additional card.
+Standard joining/renewal fee: INR 99 + applicable GST. Renewal waiver: INR 25,000 eligible annual spend.
+Rewards and features: 3% CashPoints on eligible groceries, supermarket, dining and PayZapp; 2% utilities; 1% eligible other purchases. 1 CashPoint = INR 0.25 for statement redemption. From 1 Jan 2027 PayZapp 3% category is replaced by pharmacy.
+Published preliminary eligibility: Existing eligible HDFC cardholder or bank-confirmed primary-card-plus-UPI issuance route; do not promise standalone issuance. Final approval and limit are bank decisions.
+Forex markup: Verify variant SOC. Revolving finance rate: 3.75% monthly (45.00% nominal annual), excluding GST, subject to applicable terms.
+Restrictions and unresolved fields: CashPoints percentages are not cashback percentages. Other-spend exclusions include rent, wallet loading, EMI, fuel, insurance and government. Verify caps; virtual only.
+Best fit: UPI, EVERYDAY; avoid if mandatory preferences conflict.
+Sources: https://www.hdfc.bank.in/credit-cards/hdfc-bank-upi-rupay-credit-card ; consolidated MITC and pricing page (above).
+Diners Club Privilege | Product fact sheet
+Positioning: Dining, cinema and occasional travel privileges at moderate fees.
+Standard joining/renewal fee: INR 1,000 + applicable GST. Renewal waiver: INR 300,000 eligible annual spend.
+Rewards and features: 4 RP per INR 200 eligible retail; 5x on Swiggy/Zomato orders (extra 4x capped at 2,500 RP/month); weekend ticket BOGO up to 2 free tickets/month, INR 250 each; INR 1,500 voucher at INR 1.5 lakh quarterly spend. Travel redemption INR 0.50/RP; statement INR 0.20/RP; catalogue up to INR 0.35/RP.
+Published preliminary eligibility: Indian nationals; salaried 21–60, net monthly salary INR 35,000; self-employed 21–65, ITR > INR 6 lakh. Final approval and limit are bank decisions.
+Forex markup: 3.5% subject to MITC variant check. Revolving finance rate: 3.75% monthly (45.00% nominal annual), excluding GST, subject to applicable terms.
+Restrictions and unresolved fields: Two quarterly lounge visits advertised; confirm current spend qualification before promising. Diners acceptance varies. Welcome memberships conditional.
+Best fit: DINING, TRAVEL; avoid if mandatory preferences conflict.
+Sources: https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card ; consolidated MITC and pricing page (above).
+Regalia Gold | Product fact sheet
+Positioning: Regular travel with tiered milestone benefits.
+Standard joining/renewal fee: INR 2,500 + applicable GST. Renewal waiver: INR 400,000 eligible annual spend.
+Rewards and features: Product headline: 5 RP per INR 200 eligible retail, 5x at select fashion/electronics merchants; 3 domestic lounge visits per calendar quarter with INR 60,000 preceding-quarter eligible spend; INR 5,000 flight vouchers at INR 5 lakh and INR 7.5 lakh annual milestones. Travel redemption INR 0.50/RP; gold catalogue INR 0.65/RP.
+Published preliminary eligibility: Indian nationals; salaried 21–60, net monthly salary > INR 1 lakh government / > INR 1.5 lakh non-government; self-employed 21–65, ITR > INR 18 lakh. Final approval and limit are bank decisions.
+Forex markup: 2% (MITC grouping; confirm variant). Revolving finance rate: 3.75% monthly (45.00% nominal annual), excluding GST, subject to applicable terms.
+Restrictions and unresolved fields: Page also displays older 4 RP/INR 200 and conflicting statement redemption INR 0.15 vs 0.20; do not quote these disputed fields until verified against latest terms. 50,000 RP statement-cycle earning cap advertised; overseas lounge terms require verification.
+Best fit: TRAVEL, SHOPPING, PREMIUM; avoid if mandatory preferences conflict.
+Sources: https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card ; consolidated MITC and pricing page (above).
+Diners Club Black Metal | Product fact sheet
+Positioning: High-spending frequent travellers with global lounge and premium benefits.
+Standard joining/renewal fee: INR 10,000 + applicable GST. Renewal waiver: INR 800,000 eligible annual spend.
+Rewards and features: Unlimited participating domestic/global lounges for primary and add-on; 2% forex markup; up to 10x SmartBuy rewards; 10,000 bonus RP at INR 4 lakh eligible quarterly spend; 2x weekend dining at participating restaurants; six complimentary golf games per quarter.
+Published preliminary eligibility: Indian nationals; salaried 21–60, net monthly income > INR 2.5 lakh; self-employed 21–65, annual income > INR 30 lakh. Final approval and limit are bank decisions.
+Forex markup: 2%. Revolving finance rate: 1.99% monthly (23.88% nominal annual), excluding GST, subject to applicable terms.
+Restrictions and unresolved fields: Verify base accrual, redemption route and caps before quoting exact value; SmartBuy travel points cover up to 70% of booking. Diners network acceptance varies.
+Best fit: TRAVEL, PREMIUM; avoid if mandatory preferences conflict.
+Sources: https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card ; consolidated MITC and pricing page (above).
+INFINIA Metal | Product fact sheet
+Positioning: Invitation-only luxury travel and concierge.
+Standard joining/renewal fee: INR 12,500 + applicable GST. Renewal waiver: INR 1,000,000 eligible annual spend.
+Rewards and features: 5 RP per INR 150 eligible spend; up to 10x SmartBuy; unlimited participating global lounges for primary/add-on; golf and concierge; 12,500 welcome RP conditional on fee realisation and activation.
+Published preliminary eligibility: Invitation only; high spends alone do not qualify. Bank must confirm invitation and approval. Final approval and limit are bank decisions.
+Forex markup: 2%. Revolving finance rate: 1.99% monthly (23.88% nominal annual), excluding GST, subject to applicable terms.
+Restrictions and unresolved fields: Verify redemption caps and route; product page advertises 150,000 RP/month cap for flights, hotels and miles. Welcome benefits may not apply to preferential pricing.
+Best fit: PREMIUM, TRAVEL; avoid if mandatory preferences conflict.
+Sources: https://www.hdfc.bank.in/credit-cards/infinia-credit-card ; consolidated MITC and pricing page (above).
+Common SOC | Charges and servicing
+Finance: most in-scope cards 3.75% monthly (45% nominal annual); INFINIA Metal and Diners Black Metal 1.99% (23.88%). Purchase grace period typically 20–50 days only with full previous repayment; cash advance interest starts on withdrawal. Standard cash withdrawal fee generally 2.5% or INR 500, whichever higher, with INFINIA exception; confirm card-specific fee.
+Late payment (standard, excluding INFINIA variants): outstanding up to INR 100 nil; 101–500: INR 100; 501–1,000: INR 500; 1,001–5,000: INR 600; 5,001–10,000: INR 750; 10,001–25,000: INR 900; 25,001–50,000: INR 1,100; above 50,000: INR 1,300. Applicable taxes extra.
+Overlimit generally 2.5% of excess, minimum INR 550, with consent and variant exceptions. Cash deposit payment processing INR 100; rent 1% capped INR 4,999 per transaction (confirm variant); DCC 1.75% for applicable INR cross-border transactions from 15 May 2026; add-on membership free per general MITC. EMI processing, foreclosure, payment return, card replacement and special category charges depend on variant and current terms; verify before quoting.
+Source: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf (Part I fees/charges, PIXEL separate SOC).
+Release checklist | Fields that require confirmation
+Before public use verify each card’s exact current accelerated/base caps, minimum transaction rounding, reward expiry, redemption fees/minimums, forex/fuel exceptions, eligible waiver spend, travel insurance and lounge guest rules, product-specific changes, current acquisition availability and written offer. Avoid saying that all spending earns rewards, all UPI transfers work, or a card is guaranteed. No real bank integration or underwriting is provided by this demo.

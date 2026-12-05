@@ -1,0 +1,81 @@
+# Vijay: real-time voice agent for credit card sales
+
+**▶ Talk to it live:** https://shriyapati385579-vijay-card-advisor.static.hf.space/
+(Use Chrome, click **Start call** and allow the microphone.)
+
+Vijay is an AI voice advisor that understands a customer's spending, recommends the best-fit card from a catalogue of 10 non-co-branded HDFC Bank credit cards, explains fees, rewards and eligibility, handles objections, answers FAQ questions, and captures interest for a callback or application. It speaks **English and Hindi**.
+
+> Independent demo built for an interview assignment. Not affiliated with or endorsed by HDFC Bank. No real application or callback is created. Product data comes from the provided product and FAQ documents.
+
+## What it handles
+
+| Scenario | How |
+|---|---|
+| Pitch a card based on needs and profile | 4-question discovery (spend category, monthly spend, reward type, fee preference), then a rulebook-driven match across 6 customer segments |
+| Explain features, fees, rewards, eligibility | RAG over the product fact sheets; a verified fee table is always in context |
+| Handle objections | Prompt playbook plus FAQ retrieval (fees, waivers, interest, lifetime-free vs waiver, …) |
+| Capture interest and details | `save_lead` tool: name, mobile, card, callback or application, preferred time; only after read-back confirmation |
+| Answer FAQ questions | 109 FAQ entries retrieved semantically (works in Hindi and Hinglish too) |
+
+## Architecture
+
+**Full note with diagram: [ARCHITECTURE.md](ARCHITECTURE.md)**
+
+```
+Browser (HF Static Space) ──WebRTC──► LiveKit Cloud ──► Vijay agent (LiveKit Cloud, us-east)
+                                                         ├─ Silero VAD: turn-taking, barge-in
+                                                         ├─ Whisper large-v3-turbo (Groq): speech → text
+                                                         ├─ RAG: multilingual MiniLM, local, 131 chunks
+                                                         ├─ gpt-oss-120b (Groq) → Qwen3 → gpt-oss-20b: brain + tools
+                                                         └─ Piper TTS, local: text → speech (Hindi / English)
+```
+
+| Job | Model (all open source) |
+|---|---|
+| Speech-to-text | Whisper large-v3-turbo (via Groq) |
+| LLM | gpt-oss-120b, with fallbacks Qwen3 and gpt-oss-20b (via Groq) |
+| Retrieval embeddings | paraphrase-multilingual-MiniLM-L12-v2 (local, ONNX) |
+| Text-to-speech | Piper: `hi_IN-rohan-medium`, `en_US-ryan-medium` (local) |
+| Voice activity detection | Silero VAD |
+| Real-time framework | LiveKit Agents |
+
+## Repository layout
+
+```
+agent.py          Voice agent: pipeline, RAG hook, tools (save_lead, set_language, search_knowledge_base)
+kb.py             Knowledge base: chunking + hybrid retrieval (semantic + card-name boost + needs-profile rules)
+piper_voice.py    LiveKit TTS adapter for Piper (local, bilingual)
+prompt.md         Sales persona, conversation flow and hard rules
+kb/               Knowledge base: product_features.txt, faq.txt, rules.txt, catalogue.txt
+web/index.html    Call page: start/end/mute, live agent state, live transcript
+server.py         Optional local web server with its own token endpoint
+scripts/simulate.py   Text-only conversation simulator used for testing
+Dockerfile        Container used by LiveKit Cloud (`lk agent create` / `lk agent deploy`)
+```
+
+## Run it yourself
+
+Requirements: Python 3.12, [uv](https://docs.astral.sh/uv/), a free [LiveKit Cloud](https://cloud.livekit.io) project, and a free [Groq](https://console.groq.com) API key.
+
+```bash
+cp .env.example .env            # fill in LIVEKIT_URL, LIVEKIT_API_KEY, LIVEKIT_API_SECRET, GROQ_API_KEY
+uv sync
+mkdir -p voices && cd voices && for v in en/en_US/ryan/medium/en_US-ryan-medium hi/hi_IN/rohan/medium/hi_IN-rohan-medium; do n=$(basename $v); curl -sfLO https://huggingface.co/rhasspy/piper-voices/resolve/main/$v.onnx; curl -sfLO https://huggingface.co/rhasspy/piper-voices/resolve/main/$v.onnx.json; done; cd ..
+uv run agent.py download-files
+uv run agent.py start           # the agent joins any new room in your LiveKit project
+uv run server.py                # call page at http://localhost:7860
+```
+
+Test the brain without a microphone: `uv run scripts/simulate.py english` (or `hindi`).
+
+## Deploy
+
+- **Agent:** `lk agent create --region us-east --secrets GROQ_API_KEY=...` (later updates: `lk agent deploy`)
+- **Web page:** any static host. Here: a Hugging Face Static Space, using LiveKit Cloud's development token server for room tickets (set `TOKEN_SERVER_ID` in `web/index.html`).
+
+## Known limitations (demo)
+
+- Free-tier rate limits: best for one or two simultaneous calls. Fallback models absorb short bursts.
+- The English voice has a US accent (Piper has no Indian-English voice). In production I'd use Sarvam Bulbul.
+- The development token server is for demos; production needs an authenticated token endpoint.
+- Leads are written to agent logs and a local file, not a CRM.

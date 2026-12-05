@@ -1,0 +1,8 @@
+.venv
+.env
+__pycache__
+leads.jsonl
+voice-test
+voices
+kb/index.npz
+.cache

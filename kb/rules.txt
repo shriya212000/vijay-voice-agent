@@ -1,0 +1,74 @@
+HDFC card recommendation rulebook | Product-level rules
+Source: Customer need identification and product recommendation rulebook, Section 6.
+
+Freedom | Recommendation rules
+Primary need: Everyday convenience and basic credit card functionality (Segment A).
+Suitable customer: first credit card, relatively low monthly spend (very low or low), prefers simplicity and affordable ownership; does not need lounges, international travel benefits or luxury privileges.
+Recommend when basic functionality and affordability matter more than accelerated cashback or premium benefits.
+Pitch rationale: a simple entry-level card for everyday purchases without the cost or complexity of premium cards.
+Do not prioritise if the customer strongly wants high online shopping cashback, dining benefits or frequent travel privileges.
+Alternatives: MoneyBack+ for stronger shopping rewards; PIXEL Go if digital-first and issuance conditions are met.
+
+MoneyBack+ | Recommendation rules
+Primary need: Everyday rewards and affordable shopping benefits (Segment A or B).
+Suitable customer: regular spending on groceries, household and shopping; wants rewards at a relatively low annual fee; comfortable with CashPoints rather than direct cashback; low to moderate spend.
+Pitch rationale: rewards on eligible everyday and shopping transactions at an affordable fee.
+Never describe CashPoints as equal to cashback without explaining their redemption value.
+Alternatives: Freedom for simplicity; Millennia for frequent online shopping with cashback; PIXEL Play for customisable rewards if eligible.
+
+Millennia | Recommendation rules
+Primary need: Online shopping and cashback (Segment B).
+Suitable customer: shops often on e-commerce, fashion, electronics, food delivery; prefers tangible cashback over travel privileges; spend spread across popular online merchants; low, moderate or high spend.
+Pitch rationale: accelerated cashback on selected popular online merchants that match existing habits. Quote merchant list and rates only from the knowledge base.
+Do not recommend solely because spending is high.
+Alternatives: MoneyBack+ for a lower fee; PIXEL Play for personalised categories if eligible; Diners Club Privilege if the real need is dining privileges.
+
+PIXEL Go | Recommendation rules
+Primary need: Simple digital cashback and payment convenience (Segment A or E).
+Suitable customer: prefers managing the card digitally, wants a straightforward cashback structure, may be a first-time user; very low to moderate spend.
+Pitch rationale: digital-first experience with a simple cashback proposition.
+Verify the current lifetime-free promotional offer before claiming it. Check restrictions: existing HDFC credit cardholders and previous PIXEL cardholders may not be eligible.
+Alternatives: Freedom for basic functionality; PIXEL Play for more personalisation; MoneyBack+ for traditional shopping rewards.
+
+PIXEL Play | Recommendation rules
+Primary need: Personalised shopping and lifestyle cashback (Segment B).
+Suitable customer: wants to choose reward categories or merchant packs (shopping, food, groceries, discretionary); digital-first; low to high spend.
+Pitch rationale: customer selects packs that match their lifestyle, subject to terms.
+If UPI is required, verify the RuPay variant. Verify any lifetime-free offer before claiming it. Check issuance restrictions for existing HDFC cardholders and previous PIXEL cardholders.
+Alternatives: Millennia for a predefined cashback structure; PIXEL Go for simplicity; MoneyBack+ for affordable traditional rewards.
+
+HDFC UPI RuPay | Recommendation rules
+Primary need: Credit card based merchant UPI payments (Segment E). Spend level is not the differentiator.
+Suitable customer: frequently scans merchant QR codes, makes small everyday digital payments.
+Pitch rationale: lets eligible credit card payments go through supported UPI merchant transactions.
+Explain merchant UPI is different from person-to-person transfers. Never promise unrestricted UPI transfers or rewards on every UPI transaction. It usually needs a primary HDFC credit card relationship; do not present it as standalone.
+Alternatives: PIXEL Go RuPay for simple digital cashback; PIXEL Play RuPay for personalised shopping rewards.
+
+Diners Club Privilege | Recommendation rules
+Primary need: Dining, entertainment and accessible lifestyle privileges (Segment C).
+Suitable customer: frequent restaurants, movies, food ordering, recreation; occasional travel with some travel benefits but no super-premium fee; moderate or high spend.
+Pitch rationale: rewards and privileges oriented to dining, entertainment and lifestyle experiences. Check lounge qualification and reward limits before stating them.
+Alternatives: Millennia if they mainly want cashback; Regalia Gold if they travel more often.
+
+Regalia Gold | Recommendation rules
+Primary need: Regular travel and lifestyle benefits (Segment D).
+Suitable customer: travels regularly for work or leisure, spends on flights and hotels, values lounge access and travel reward points; moderate to high spend; comfortable with a mid-tier fee.
+Recommend when regular travel is the main need but super-premium international privileges are not necessary.
+Pitch rationale: balances travel rewards, lifestyle privileges and milestone benefits at a lower fee than super-premium cards. Never promise unconditional lounge access when spend conditions apply.
+Alternatives: Diners Club Privilege for occasional travel and lower fee; Diners Club Black Metal for frequent international travel with a higher fee.
+
+Diners Club Black Metal | Recommendation rules
+Primary need: Premium international travel and high-value rewards (Segment F).
+Suitable customer: travels internationally frequently; spends substantially on flights, hotels and eligible purchases; values premium lounges, golf, enhanced redemption and luxury experiences; high or very high spend; accepts a premium fee.
+Recommend only for a genuine premium travel or lifestyle need, not high spending alone. Mention that Diners network acceptance varies.
+Alternatives: Regalia Gold for a lower fee; INFINIA Metal only with a confirmed invitation.
+
+INFINIA Metal | Recommendation rules
+Primary need: Invitation-only luxury travel and concierge (Segment F).
+Only discuss as available when the customer confirms an HDFC invitation. Otherwise explain it is invitation-only and suggest Diners Club Black Metal or Regalia Gold as appropriate. High spending alone does not qualify.
+
+Segments and filters | Recommendation rules
+Segments: A everyday convenience; B shopping and cashback (food delivery cashback goes here); C dining and entertainment; D travel and lifestyle; E digital payments and UPI; F premium global lifestyle (needs an expressed premium need, not just high spend).
+Spend bands (internal, not eligibility): very low below Rs 10,000 a month; low 10,000 to 25,000; moderate 25,000 to 50,000; high 50,000 to 1 lakh; very high above 1 lakh. Do not confuse income with spending.
+Fee preference: strictly lifetime free; fee-waiver oriented; low fee; value oriented (pays higher fee for benefits).
+Lifetime free means no joining or renewal fee under a confirmed offer. A spend-based renewal waiver is not lifetime free. First-year-free is not lifetime free.
