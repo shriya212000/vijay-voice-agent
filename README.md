@@ -24,18 +24,18 @@ Vijay is an AI voice advisor that understands a customer's spending, recommends 
 ```
 Browser (HF Static Space) ──WebRTC──► LiveKit Cloud ──► Vijay agent (LiveKit Cloud, us-east)
                                                          ├─ Silero VAD: turn-taking, barge-in
-                                                         ├─ Whisper large-v3-turbo (Groq): speech → text
+                                                         ├─ Sarvam Saaras v4: speech → text (backup: Whisper on Groq)
                                                          ├─ RAG: multilingual MiniLM, local, 131 chunks
                                                          ├─ gpt-oss-120b (Groq) → Qwen3 → gpt-oss-20b: brain + tools
-                                                         └─ Piper TTS, local: text → speech (Hindi / English)
+                                                         └─ Sarvam Bulbul v4-flash: text → speech (backup: Piper, local)
 ```
 
-| Job | Model (all open source) |
+| Job | Model |
 |---|---|
-| Speech-to-text | Whisper large-v3-turbo (via Groq) |
+| Speech-to-text | **Sarvam Saaras v4** (auto-detects English / Hindi / Hinglish); backup Whisper large-v3-turbo on Groq |
 | LLM | gpt-oss-120b, with fallbacks Qwen3 and gpt-oss-20b (via Groq) |
 | Retrieval embeddings | paraphrase-multilingual-MiniLM-L12-v2 (local, ONNX) |
-| Text-to-speech | Piper: `hi_IN-rohan-medium`, `en_US-ryan-medium` (local) |
+| Text-to-speech | **Sarvam Bulbul v4-flash**, voice `shubh` (Indian English + Hindi); backup Piper `hi_IN-rohan` / `en_US-ryan` (local) |
 | Voice activity detection | Silero VAD |
 | Real-time framework | LiveKit Agents |
 
@@ -44,7 +44,7 @@ Browser (HF Static Space) ──WebRTC──► LiveKit Cloud ──► Vijay ag
 ```
 agent.py          Voice agent: pipeline, RAG hook, tools (save_lead, set_language, search_knowledge_base)
 kb.py             Knowledge base: chunking + hybrid retrieval (semantic + card-name boost + needs-profile rules)
-piper_voice.py    LiveKit TTS adapter for Piper (local, bilingual)
+piper_voice.py    LiveKit TTS adapter for Piper (local backup voice)
 prompt.md         Sales persona, conversation flow and hard rules
 kb/               Knowledge base: product_features.txt, faq.txt, rules.txt, catalogue.txt
 web/index.html    Call page: start/end/mute, live agent state, live transcript
@@ -55,10 +55,10 @@ Dockerfile        Container used by LiveKit Cloud (`lk agent create` / `lk agent
 
 ## Run it yourself
 
-Requirements: Python 3.12, [uv](https://docs.astral.sh/uv/), a free [LiveKit Cloud](https://cloud.livekit.io) project, and a free [Groq](https://console.groq.com) API key.
+Requirements: Python 3.12, [uv](https://docs.astral.sh/uv/), a free [LiveKit Cloud](https://cloud.livekit.io) project, a free [Groq](https://console.groq.com) API key and a [Sarvam](https://dashboard.sarvam.ai) API key.
 
 ```bash
-cp .env.example .env            # fill in LIVEKIT_URL, LIVEKIT_API_KEY, LIVEKIT_API_SECRET, GROQ_API_KEY
+cp .env.example .env            # fill in LIVEKIT_URL, LIVEKIT_API_KEY, LIVEKIT_API_SECRET, GROQ_API_KEY, SARVAM_API_KEY
 uv sync
 mkdir -p voices && cd voices && for v in en/en_US/ryan/medium/en_US-ryan-medium hi/hi_IN/rohan/medium/hi_IN-rohan-medium; do n=$(basename $v); curl -sfLO https://huggingface.co/rhasspy/piper-voices/resolve/main/$v.onnx; curl -sfLO https://huggingface.co/rhasspy/piper-voices/resolve/main/$v.onnx.json; done; cd ..
 uv run agent.py download-files
@@ -70,12 +70,12 @@ Test the brain without a microphone: `uv run scripts/simulate.py english` (or `h
 
 ## Deploy
 
-- **Agent:** `lk agent create --region us-east --secrets GROQ_API_KEY=...` (later updates: `lk agent deploy`)
+- **Agent:** `lk agent create --region us-east --secrets GROQ_API_KEY=... --secrets SARVAM_API_KEY=...` (later updates: `lk agent deploy`)
 - **Web page:** any static host. Here: a Hugging Face Static Space, using LiveKit Cloud's development token server for room tickets (set `TOKEN_SERVER_ID` in `web/index.html`).
 
 ## Known limitations (demo)
 
 - Free-tier rate limits: best for one or two simultaneous calls. Fallback models absorb short bursts.
-- The English voice has a US accent (Piper has no Indian-English voice). In production I'd use Sarvam Bulbul.
+- If Sarvam is unavailable or out of credits, the agent automatically falls back to Whisper (ears) and Piper (voice), which keeps calls working but with a less natural voice.
 - The development token server is for demos; production needs an authenticated token endpoint.
 - Leads are written to agent logs and a local file, not a CRM.

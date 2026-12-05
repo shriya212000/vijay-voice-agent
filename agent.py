@@ -1,11 +1,14 @@
 """HDFC credit card sales voice agent: demo, not affiliated with HDFC Bank.
 
-Zero-cost, open-source model stack:
-  Ears   = Whisper large-v3-turbo (open source) served free by Groq
-  Brain  = gpt-oss-120b (open source), served free by Groq; fallback Qwen3 (open source)
+Model stack:
+  Ears   = Sarvam Saaras v4 (Indian-language STT, auto-detects English/Hindi/Hinglish)
+           backup: Whisper large-v3-turbo on Groq
+  Brain  = gpt-oss-120b (open source) on Groq; backups Qwen3, gpt-oss-20b
   Memory = paraphrase-multilingual-MiniLM-L12-v2 (open source, runs locally) for RAG
-  Mouth  = Piper TTS (open source, runs locally): Hindi "rohan" / English "ryan"
+  Mouth  = Sarvam Bulbul v4-flash, voice "shubh" (Indian English + Hindi)
+           backup: Piper TTS (open source, runs locally)
   Line   = LiveKit Agents (open source) + Silero VAD (open source)
+If Sarvam is down or out of credits, the backups take over automatically.
 """
 
 import datetime
@@ -17,7 +20,7 @@ import pathlib
 from dotenv import load_dotenv
 
 load_dotenv(".env")
-for _k in ("LIVEKIT_URL", "LIVEKIT_API_KEY", "LIVEKIT_API_SECRET", "GROQ_API_KEY"):
+for _k in ("LIVEKIT_URL", "LIVEKIT_API_KEY", "LIVEKIT_API_SECRET", "GROQ_API_KEY", "SARVAM_API_KEY"):
     if os.environ.get(_k):
         os.environ[_k] = os.environ[_k].strip()  # forgive stray spaces in .env
 
@@ -31,9 +34,10 @@ from livekit.agents import (  # noqa: E402
     cli,
     function_tool,
     llm,
+    stt,
     tts,
 )
-from livekit.plugins import openai, silero  # noqa: E402
+from livekit.plugins import openai, sarvam, silero  # noqa: E402
 
 from kb import KnowledgeBase  # noqa: E402
 from piper_voice import PiperTTS  # noqa: E402
@@ -42,6 +46,7 @@ log = logging.getLogger("card-agent")
 HERE = pathlib.Path(__file__).parent
 GROQ_URL = "https://api.groq.com/openai/v1"
 GROQ_KEY = os.environ.get("GROQ_API_KEY", "")
+SARVAM_VOICE = dict(model="bulbul:v4-flash", speaker="shubh_enhi_banking")
 HISTORY_ITEMS = 10  # keep prompts small: Groq free tier = 8,000 tokens/minute per model
 
 VOICE_RULES = """
@@ -63,9 +68,10 @@ INSTRUCTIONS = (
 
 
 class CardSalesAgent(Agent):
-    def __init__(self, kb: KnowledgeBase) -> None:
+    def __init__(self, kb: KnowledgeBase, voices: list) -> None:
         super().__init__(instructions=INSTRUCTIONS)
         self.kb = kb
+        self.voices = voices  # every TTS that may speak, so set_language can switch all
 
     async def on_user_turn_completed(
         self, turn_ctx: llm.ChatContext, new_message: llm.ChatMessage
@@ -115,9 +121,16 @@ class CardSalesAgent(Agent):
             language: "english" or "hindi".
         """
         lang = "hi" if language.lower().startswith("hi") else "en"
-        session = context.session
-        session.tts.update_options(language=lang)  # type: ignore[attr-defined]
-        session.stt.update_options(language=lang)  # type: ignore[attr-defined]
+        # Main voice (Sarvam Bulbul) and backup voice (Piper) both switch language.
+        # The ears (Saaras) auto-detect the language, so they need no change.
+        for voice in self.voices:
+            try:
+                if isinstance(voice, sarvam.TTS):
+                    voice.update_options(target_language_code=f"{lang}-IN")
+                else:
+                    voice.update_options(language=lang)
+            except Exception:
+                log.exception("could not switch voice language")
         return f"Language set to {language}. From now on reply only in {language}."
 
     @function_tool
@@ -198,22 +211,30 @@ def prewarm(proc: JobProcess) -> None:
 async def entrypoint(ctx: JobContext) -> None:
     await ctx.connect()
 
-    brain = make_brain()
+    vad = ctx.proc.userdata["vad"]
+    piper = ctx.proc.userdata["tts"]
 
-    session = AgentSession(
-        vad=ctx.proc.userdata["vad"],
-        stt=openai.STT(
-            model="whisper-large-v3-turbo",
-            base_url=GROQ_URL,
-            api_key=GROQ_KEY,
-            language="en",
-            use_realtime=False,
-        ),
-        llm=brain,
-        tts=tts.StreamAdapter(tts=ctx.proc.userdata["tts"]),
+    # Ears: Sarvam Saaras (auto language detect), backup Whisper on Groq
+    ears = stt.FallbackAdapter(
+        [
+            sarvam.STT(model="saaras:v4", language="unknown"),
+            openai.STT(
+                model="whisper-large-v3-turbo",
+                base_url=GROQ_URL,
+                api_key=GROQ_KEY,
+                use_realtime=False,
+            ),
+        ],
+        vad=vad,
     )
 
-    agent = CardSalesAgent(ctx.proc.userdata["kb"])
+    # Mouth: Sarvam Bulbul (Indian voice), backup Piper on the agent's own CPU
+    bulbul = sarvam.TTS(target_language_code="en-IN", **SARVAM_VOICE)
+    mouth = tts.FallbackAdapter([bulbul, tts.StreamAdapter(tts=piper)])
+
+    session = AgentSession(vad=vad, stt=ears, llm=make_brain(), tts=mouth)
+
+    agent = CardSalesAgent(ctx.proc.userdata["kb"], voices=[bulbul, piper])
     await session.start(room=ctx.room, agent=agent)
     await session.generate_reply(
         instructions="Say the opening line: introduce yourself as Vijay, say this is a demo "
