@@ -16,7 +16,7 @@ flowchart LR
     subgraph Agent["Vijay agent: LiveKit Cloud, us-east, 2 vCPU / 4 GB"]
         VAD["Silero VAD<br/>+ turn detection"]
         RAG["RAG retriever<br/>multilingual MiniLM (local)<br/>131 chunks"]
-        TOOLS["Tools<br/>save_lead · set_language<br/>search_knowledge_base"]
+        TOOLS["Tools<br/>check_contact_details · save_lead<br/>set_language · end_call<br/>search_knowledge_base"]
         PIPER["Backups: Piper TTS (local)<br/>+ Whisper on Groq"]
     end
 
@@ -26,7 +26,7 @@ flowchart LR
     end
 
     subgraph Groq["Groq Cloud (open-source LLMs)"]
-        LLM["gpt-oss-120b<br/>fallback: Qwen3 → gpt-oss-20b"]
+        LLM["gpt-oss-120b<br/>fallback: Sarvam-105B → Qwen3 → gpt-oss-20b"]
     end
 
     UI -- "1. get ticket" --> TS
@@ -60,9 +60,9 @@ flowchart LR
 | Speech-to-text | **Sarvam Saaras v4** | Built for Indian languages and accents; handles Hinglish code-mixing; auto-detects the language, so the customer can switch mid-call; streaming over WebSocket |
 | STT backup | **Whisper large-v3-turbo** (open source), served by Groq | Used automatically by LiveKit's `stt.FallbackAdapter` if Sarvam errors or times out |
 | Brain (LLM) | **gpt-oss-120b** (open source), served by Groq | Follows long rulebooks well, reliable tool calling, ~0.5 s latency on Groq |
-| Brain backups | **Qwen3** → **gpt-oss-20b** (open source) | Each model has its own free-tier budget (8k tokens/min). LiveKit's `FallbackAdapter` switches instantly on a rate limit or timeout |
+| Brain backups | **Sarvam-105B** (`sarvam-105b-conversations`) → **Qwen3** → **gpt-oss-20b** | Groq's free tier allows ~8k tokens/min per model; Sarvam-105B answers in ~0.2 s with reliable tool calls when Groq is busy. LiveKit's `FallbackAdapter` switches instantly on a rate limit or timeout |
 | Knowledge retrieval | **paraphrase-multilingual-MiniLM-L12-v2** (open source, runs locally) | Understands queries in English, Hindi and Hinglish ("mujhe cashback chahiye" → Millennia); no API key; ~5 ms per search |
-| Text-to-speech | **Sarvam Bulbul v4-flash**, voice `shubh` | Natural Indian-English and Hindi voice in one speaker; pronounces Hinglish and card names correctly; ~0.2 s to first audio |
+| Text-to-speech | **Sarvam Bulbul v4-flash**, voice `shubh_enhi_ads` (Hinglish), pace 1.15 | Natural Indian-English and Hindi voice in one speaker; pronounces Hinglish and card names correctly; ~0.2 s to first audio |
 | TTS backup | **Piper** (open source, runs locally) | Free and local; `tts.FallbackAdapter` switches to it if Sarvam fails or credits run out |
 | Voice activity / turns | **Silero VAD** (open source) | Detects speech start and stop, enabling natural turn-taking and interruptions |
 | Real-time transport | **LiveKit Agents** (open source) + LiveKit Cloud | WebRTC audio, agent hosting, interruption handling, transcripts to the browser |
@@ -95,13 +95,28 @@ The retrieved chunks are injected just before the LLM answers (`on_user_turn_com
 - **Bilingual:** Saaras auto-detects the spoken language. `set_language` switches Bulbul between `en-IN` and `hi-IN` (and the Piper backup voice). In Hindi mode the LLM writes brand words in Devanagari (मिलेनिया, कैशबैक) for natural pronunciation.
 - **Token budget:** the prompt is kept compact (≈1.5k tokens), history is trimmed to the last 10 items, and at most 4 chunks are retrieved, so the free tier sustains a natural conversation pace.
 
-## 6. Testing done
+## 6. Call handling
+
+| Behaviour | How it works |
+|---|---|
+| Opening | Always English, then asks English or Hindi (`set_language` switches the voice) |
+| Background | LiveKit `BackgroundAudioPlayer`: quiet office ambience, soft keyboard typing while thinking |
+| Barge-in | Interruptions on (0.4 s of speech stops Vijay); coughs/"hmm" without words are false interruptions and he resumes; LiveKit BVC noise cancellation on the caller's mic |
+| Silence | `user_away_timeout` = 10 s → a short check-in; counter resets when the customer speaks; after 3 unanswered check-ins, goodbye + room deleted |
+| Ending | LiveKit `EndCallTool`: on "bye" / done, Vijay says goodbye, the session closes and the room is deleted, so the browser shows "Call ended" |
+| No repeated questions | Each turn the LLM gets a compact list of everything the customer said, with a rule that indirect answers count |
+| Contact details | `validators.py` (no AI): converts spoken digits (English, Hindi, Hinglish, "double nine"), strips +91/0, requires 10 digits starting 6-9, rejects all-same / sequential / 8+ repeated digits; name = 2-50 letters. Checked before read-back and again inside `save_lead` |
+
+## 7. Testing done
 
 - **Scripted text simulations** (`scripts/simulate.py`) for an English cashback shopper (→ Millennia, correct ₹1,000 fee and ₹1 lakh waiver, fee objection, callback with read-back) and a Hindi dining customer wanting lifetime-free (→ correctly refuses to call a paid card lifetime-free).
 - **Retrieval checks** for English, Hindi and Hinglish queries.
+- **Text-mode flow test** (`scripts/flow_test.py`, real tools): customer answers all discovery questions at once → Vijay recommends without re-asking; 9-digit number and `9876543210` rejected, valid number read back, lead saved once, "bye" → `end_call`.
+- **Validator tests** (`uv run validators.py`): 16 phone and 8 name cases.
+- **Live silent call** on the public page: check-ins at 10 s intervals (3 of them), then goodbye and automatic disconnect (~67 s).
 - **End-to-end:** the public page → token → LiveKit room → cloud agent joins and greets, with the live transcript shown on the page.
 
-## 7. Production path (what I would change)
+## 8. Production path (what I would change)
 
 | Area | Demo choice | Production choice |
 |---|---|---|

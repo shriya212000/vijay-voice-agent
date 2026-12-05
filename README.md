@@ -14,8 +14,17 @@ Vijay is an AI voice advisor that understands a customer's spending, recommends 
 | Pitch a card based on needs and profile | 4-question discovery (spend category, monthly spend, reward type, fee preference), then a rulebook-driven match across 6 customer segments |
 | Explain features, fees, rewards, eligibility | RAG over the product fact sheets; a verified fee table is always in context |
 | Handle objections | Prompt playbook plus FAQ retrieval (fees, waivers, interest, lifetime-free vs waiver, …) |
-| Capture interest and details | `save_lead` tool: name, mobile, card, callback or application, preferred time; only after read-back confirmation |
+| Capture interest and details | `check_contact_details` runs fixed rules on the name and Indian mobile number (10 digits, starts 6-9, no dummy or sequence numbers, spoken digits in English/Hindi understood), then read-back, then `save_lead` (which re-checks) |
 | Answer FAQ questions | 109 FAQ entries retrieved semantically (works in Hindi and Hinglish too) |
+
+## Call experience
+
+- Opens in English, then asks English or Hindi.
+- Quiet office ambience in the background (soft typing while Vijay thinks).
+- Barge-in: talk over Vijay any time; LiveKit noise cancellation (BVC) cleans the caller's audio.
+- Silence: after 10 s Vijay checks in; after 3 unanswered check-ins he says goodbye and hangs up.
+- Hangs up on its own (`end_call`) when the customer says bye or is done; the page shows "Call ended".
+- Never re-asks a question: every turn carries a short list of what the customer already said.
 
 ## Architecture
 
@@ -33,9 +42,9 @@ Browser (HF Static Space) ──WebRTC──► LiveKit Cloud ──► Vijay ag
 | Job | Model |
 |---|---|
 | Speech-to-text | **Sarvam Saaras v4** (auto-detects English / Hindi / Hinglish); backup Whisper large-v3-turbo on Groq |
-| LLM | gpt-oss-120b, with fallbacks Qwen3 and gpt-oss-20b (via Groq) |
+| LLM | gpt-oss-120b (Groq); fallbacks Sarvam-105B, Qwen3, gpt-oss-20b |
 | Retrieval embeddings | paraphrase-multilingual-MiniLM-L12-v2 (local, ONNX) |
-| Text-to-speech | **Sarvam Bulbul v4-flash**, voice `shubh` (Indian English + Hindi); backup Piper `hi_IN-rohan` / `en_US-ryan` (local) |
+| Text-to-speech | **Sarvam Bulbul v4-flash**, voice `shubh_enhi_ads` (Hinglish), pace 1.15; backup Piper `hi_IN-rohan` / `en_US-ryan` (local) |
 | Voice activity detection | Silero VAD |
 | Real-time framework | LiveKit Agents |
 
@@ -49,7 +58,9 @@ prompt.md         Sales persona, conversation flow and hard rules
 kb/               Knowledge base: product_features.txt, faq.txt, rules.txt, catalogue.txt
 web/index.html    Call page: start/end/mute, live agent state, live transcript
 server.py         Optional local web server with its own token endpoint
-scripts/simulate.py   Text-only conversation simulator used for testing
+validators.py     Deterministic name and Indian mobile number checks
+scripts/flow_test.py  Text-mode end-to-end test of the real agent (tools run for real)
+scripts/simulate.py   Text-only conversation simulator
 Dockerfile        Container used by LiveKit Cloud (`lk agent create` / `lk agent deploy`)
 ```
 
@@ -66,7 +77,7 @@ uv run agent.py start           # the agent joins any new room in your LiveKit p
 uv run server.py                # call page at http://localhost:7860
 ```
 
-Test the brain without a microphone: `uv run scripts/simulate.py english` (or `hindi`).
+Test without a microphone: `uv run scripts/flow_test.py` (full flow with tools), `uv run validators.py` (phone/name rules).
 
 ## Deploy
 
