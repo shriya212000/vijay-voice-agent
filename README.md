@@ -12,7 +12,7 @@ Vijay is an AI voice advisor that understands a customer's spending, recommends 
 | Scenario | How |
 |---|---|
 | Pitch a card based on needs and profile | 4-question discovery (spend category, monthly spend, reward type, fee preference), then a rulebook-driven match across 6 customer segments |
-| Explain features, fees, rewards, eligibility | RAG over the product fact sheets; a verified fee table is always in context |
+| Explain features, fees, rewards, eligibility | RAG with card focus: remembers which card is being discussed, filters out other cards' facts; a verified fee table is always in context. Tested on 140 retrieval cases + 12 live answers |
 | Handle objections | Prompt playbook plus FAQ retrieval (fees, waivers, interest, lifetime-free vs waiver, …) |
 | Capture interest and details | `check_contact_details` runs fixed rules on the name and Indian mobile number (10 digits, starts 6-9, no dummy or sequence numbers, spoken digits in English/Hindi understood), then read-back, then `save_lead` (which re-checks) |
 | Answer FAQ questions | 109 FAQ entries retrieved semantically (works in Hindi and Hinglish too) |
@@ -59,6 +59,8 @@ kb/               Knowledge base: product_features.txt, faq.txt, rules.txt, cata
 web/index.html    Call page: start/end/mute, live agent state, live transcript
 server.py         Optional local web server with its own token endpoint
 validators.py     Deterministic name and Indian mobile number checks
+scripts/rag_test.py   Retrieval test: 100 cases (tests/rag_cases.py) + 40 held-out (tests/rag_holdout.py)
+scripts/answer_test.py  Live LLM answers checked for right / wrong-card numbers
 scripts/flow_test.py  Text-mode end-to-end test of the real agent (tools run for real)
 scripts/simulate.py   Text-only conversation simulator
 Dockerfile        Container used by LiveKit Cloud (`lk agent create` / `lk agent deploy`)
@@ -77,7 +79,7 @@ uv run agent.py start           # the agent joins any new room in your LiveKit p
 uv run server.py                # call page at http://localhost:7860
 ```
 
-Test without a microphone: `uv run scripts/flow_test.py` (full flow with tools), `uv run validators.py` (phone/name rules).
+Test without a microphone: `uv run scripts/rag_test.py` (100 retrieval cases; `--holdout` for 40 unseen ones), `uv run scripts/answer_test.py` (live answers), `uv run scripts/flow_test.py` (full flow with tools), `uv run validators.py` (phone/name rules).
 
 ## Deploy
 

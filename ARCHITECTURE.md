@@ -80,12 +80,21 @@ The two source documents are converted into **131 retrieval chunks**:
 | `kb/rules.txt` (recommendation rulebook, Section 6) | 1 per card + segments | Which card fits which customer |
 | `kb/catalogue.txt` | always in the prompt | 10-card fee and waiver table, so a fee can never be guessed |
 
-**Hybrid retrieval each turn:**
-1. Semantic search on what the customer just said (top 3).
-2. **Card-name boost:** if a card is mentioned (English or Devanagari spelling), its fact sheet is always included.
-3. **Needs-profile match:** everything the customer has said so far is matched against the per-card rules, so the right card's rules are present at the moment of recommendation.
+Every chunk is tagged with the card it states facts about (from the FAQ id, e.g. `MILLENNIA-06`, or the cards a general FAQ quotes); general chunks have no tag.
 
-The retrieved chunks are injected just before the LLM answers (`on_user_turn_completed`). The prompt instructs the LLM to quote facts **only** from these chunks and to say "the bank will confirm" for anything unverified or disputed.
+**Retrieval each turn (`kb.retrieve`, run in `on_user_turn_completed` before the LLM answers):**
+1. **Card focus.** The cards being discussed are remembered across turns: whatever the customer just named, then whatever Vijay just named, then what was already in focus (max 3). So "what's the forex markup on *that card*?" still means the card pitched two turns ago. Their fact sheets are always given to the LLM.
+2. **Card filter.** Two more chunks are found by meaning (multilingual embeddings, with a small glossary for Indian jargon such as CIBIL → credit score, EMI, *maaf* → waiver). While cards are in focus, any chunk about a *different* card is dropped, so another card's numbers can never be mixed in.
+3. **Rules at the right time.** While needs are being discovered (no card yet, or the customer asks for "another / cheaper / different" option), the best-matching card's recommendation rules are added. They are scored by need keywords from the rulebook's segments (English, Hindi, Hinglish; negations like "I don't travel" are skipped) plus meaning. Once a card is in focus, only that card's rules are given.
+4. **Labelled context.** Each chunk is labelled `about: <card>`, and the LLM is told which card "it" refers to and to say "the bank will confirm" rather than use another card's figure.
+
+**Retrieval test results** (`uv run scripts/rag_test.py`):
+
+| Test set | Old retrieval | New retrieval |
+|---|---|---|
+| 100 cases: named facts, follow-ups without the card name, comparisons, card switches, needs discovery, general FAQs, Hindi/Hinglish | 57/100 (follow-ups 3/20) | **100/100** |
+| 40 held-out cases written after the fix, never used for tuning | 33/40 | **40/40** (39/40 before the jargon glossary) |
+| 12 live LLM answers checked for the right number and *absence* of a similar card's number (`scripts/answer_test.py`) | – | **12/12** |
 
 ## 5. Conversation design and guardrails
 
@@ -110,7 +119,7 @@ The retrieved chunks are injected just before the LLM answers (`on_user_turn_com
 ## 7. Testing done
 
 - **Scripted text simulations** (`scripts/simulate.py`) for an English cashback shopper (→ Millennia, correct ₹1,000 fee and ₹1 lakh waiver, fee objection, callback with read-back) and a Hindi dining customer wanting lifetime-free (→ correctly refuses to call a paid card lifetime-free).
-- **Retrieval checks** for English, Hindi and Hinglish queries.
+- **Retrieval test suite:** 100 cases + 40 held-out cases (`scripts/rag_test.py`), and 12 live answer checks (`scripts/answer_test.py`); see section 4.
 - **Text-mode flow test** (`scripts/flow_test.py`, real tools): customer answers all discovery questions at once → Vijay recommends without re-asking; 9-digit number and `9876543210` rejected, valid number read back, lead saved once, "bye" → `end_call`.
 - **Validator tests** (`uv run validators.py`): 16 phone and 8 name cases.
 - **Live silent call** on the public page: check-ins at 10 s intervals (3 of them), then goodbye and automatic disconnect (~67 s).

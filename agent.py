@@ -63,6 +63,10 @@ SARVAM_VOICE = dict(model="bulbul:v4-flash", speaker="shubh_enhi_ads", pace=1.15
 SILENCE_TIMEOUT = 10.0  # seconds of silence before a nudge
 MAX_NUDGES = 3          # after this many unanswered nudges, say goodbye and hang up
 HISTORY_ITEMS = 10  # keep prompts small: Groq free tier = 8,000 tokens/minute per model
+DISPLAY = {
+    "MONEYBACK+": "MoneyBack+", "PIXEL GO": "PIXEL Go", "PIXEL PLAY": "PIXEL Play",
+    "HDFC UPI RUPAY": "HDFC UPI RuPay", "INFINIA METAL": "INFINIA Metal",
+}
 
 VOICE_RULES = """
 # Speaking (live voice call): STRICT
@@ -100,12 +104,13 @@ class CardSalesAgent(Agent):
             ],
         )
         self.kb = kb
+        self.focus: list[str] = []  # cards being discussed, kept across turns
         self.voices = voices  # every TTS that may speak, so set_language can switch all
 
     async def on_user_turn_completed(
         self, turn_ctx: llm.ChatContext, new_message: llm.ChatMessage
     ) -> None:
-        """RAG: before the brain answers, fetch the most relevant knowledge-base chunks."""
+        """RAG: before the brain answers, give it the right knowledge-base chunks (see kb.py)."""
         user_text = new_message.text_content or ""
         if not user_text.strip():
             return
@@ -114,41 +119,49 @@ class CardSalesAgent(Agent):
              if getattr(i, "role", None) == "assistant" and i.text_content),
             "",
         )
-        exchange = f"{last_agent}\n{user_text}"
-        results = self.kb.search(user_text, k=3, boost_text=exchange)
-        # Needs profile = everything the customer said so far -> best matching card rules
         said = [i.text_content for i in turn_ctx.items
                 if getattr(i, "role", None) == "user" and i.text_content]
         if new_message not in turn_ctx.items:
             said.append(user_text)
-        rules = self.kb.best_rules(" ".join(said[-6:]))
-        # Older turns get trimmed below, so keep a compact list of every answer the customer gave
-        memory = " | ".join(t.strip() for t in said[:-1])[-900:]
-        if rules and rules["id"] not in {r["id"] for r in results}:
-            results.append(rules)
-        log.info("RAG hits: %s", [r["id"] for r in results])
+
+        # 1) which card(s) are we talking about? remembered across turns
+        self.focus = self.kb.update_focus(self.focus, last_agent, user_text)
+        # 2) their fact sheets + matching chunks, filtered to those cards + the right rules
+        results = self.kb.retrieve(user_text, focus=self.focus, needs_text=" ".join(said[-6:]))
+        log.info("RAG focus=%s hits=%s", self.focus, [r["id"] for r in results])
+
         turn_ctx.truncate(max_items=HISTORY_ITEMS)
-        note = "Retrieved knowledge base. Use ONLY these facts for product details:\n\n" + self.kb.format(results)
+        note = ""
+        memory = " | ".join(t.strip() for t in said[:-1])[-900:]
         if memory:
-            note = (
+            note += (
                 "Customer has already said: " + memory + "\n"
                 "Before asking any question, check this list AND the latest message. A question is "
                 "answered even if answered indirectly (e.g. 'fine paying a small fee' answers the fee "
                 "question; 'no credit card yet' answers the existing-card question). Never ask it again. "
                 "If spend category, amount, reward type and fee preference are all known, recommend now.\n\n"
-                + note
             )
+        if self.focus:
+            names = ", ".join(DISPLAY.get(c, c.title()) for c in self.focus)
+            note += (
+                f"Card(s) being discussed: {names}. If the customer says 'it' or 'this card', they mean "
+                f"{DISPLAY.get(self.focus[0], self.focus[0].title())}. Answer about a card ONLY from chunks "
+                "marked 'about:' that card (or 'general'). Never use one card's numbers for another. If the "
+                "fact is not there, say the bank will confirm it.\n\n"
+            )
+        note += "Retrieved knowledge base. Use ONLY these facts for product details:\n\n" + self.kb.format(results)
         turn_ctx.add_message(role="system", content=note)
 
     @function_tool
     async def search_knowledge_base(self, context: RunContext, query: str) -> str:
         """Look up verified HDFC card facts or recommendation rules not already provided,
-        e.g. a fee, reward rate, eligibility rule, charge or offer.
+        e.g. a fee, reward rate, eligibility rule, charge or offer. Name the card in the query.
 
         Args:
             query: What to look up, e.g. "Regalia Gold lounge access conditions".
         """
-        return self.kb.format(self.kb.search(query, k=3))
+        focus = self.kb.named_cards(query) or self.focus
+        return self.kb.format(self.kb.retrieve(query, focus=focus[:3], needs_text=query))
 
     @function_tool
     async def set_language(self, context: RunContext, language: str) -> str:
