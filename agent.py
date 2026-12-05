@@ -21,6 +21,7 @@ import json
 import logging
 import os
 import pathlib
+from typing import Literal, Optional
 
 from dotenv import load_dotenv
 
@@ -50,6 +51,7 @@ from livekit.agents import (  # noqa: E402
 from livekit.agents.beta.tools import EndCallTool  # noqa: E402
 from livekit.plugins import noise_cancellation, openai, sarvam, silero  # noqa: E402
 
+import recommender as reco  # noqa: E402
 from kb import KnowledgeBase  # noqa: E402
 from piper_voice import PiperTTS  # noqa: E402
 from validators import speakable_phone, validate_indian_mobile, validate_name  # noqa: E402
@@ -106,6 +108,9 @@ class CardSalesAgent(Agent):
         self.kb = kb
         self.focus: list[str] = []  # cards being discussed, kept across turns
         self.voices = voices  # every TTS that may speak, so set_language can switch all
+        self.profile = reco.Profile()  # what we know about the customer (filled by update_customer_profile)
+        self.recent_user_text = ""  # customer's latest words: evidence check for profile fields
+        self.recommended: str | None = None  # card the engine recommended (pitched once)
 
     async def on_user_turn_completed(
         self, turn_ctx: llm.ChatContext, new_message: llm.ChatMessage
@@ -114,6 +119,7 @@ class CardSalesAgent(Agent):
         user_text = new_message.text_content or ""
         if not user_text.strip():
             return
+        self.recent_user_text = (self.recent_user_text + " | " + user_text)[-600:]
         last_agent = next(
             (i.text_content for i in reversed(turn_ctx.items)
              if getattr(i, "role", None) == "assistant" and i.text_content),
@@ -124,6 +130,12 @@ class CardSalesAgent(Agent):
         if new_message not in turn_ctx.items:
             said.append(user_text)
 
+        # 0) recommendation engine: record clear yes/no answers deterministically, get its next step
+        filled = reco.auto_fill(self.profile, user_text)
+        step = reco.next_step(self.profile) if self.profile.need else None
+        if step and step["action"] == "recommend" and not self.recommended:
+            self.recommended = step["card"]
+            self.focus = [step["card"]] + [c for c in self.focus if c != step["card"]][:2]
         # 1) which card(s) are we talking about? remembered across turns
         self.focus = self.kb.update_focus(self.focus, last_agent, user_text)
         # 2) their fact sheets + matching chunks, filtered to those cards + the right rules
@@ -138,8 +150,7 @@ class CardSalesAgent(Agent):
                 "Customer has already said: " + memory + "\n"
                 "Before asking any question, check this list AND the latest message. A question is "
                 "answered even if answered indirectly (e.g. 'fine paying a small fee' answers the fee "
-                "question; 'no credit card yet' answers the existing-card question). Never ask it again. "
-                "If spend category, amount, reward type and fee preference are all known, recommend now.\n\n"
+                "question; 'no credit card yet' answers the existing-card question). Never ask it again.\n\n"
             )
         if self.focus:
             names = ", ".join(DISPLAY.get(c, c.title()) for c in self.focus)
@@ -149,8 +160,131 @@ class CardSalesAgent(Agent):
                 "marked 'about:' that card (or 'general'). Never use one card's numbers for another. If the "
                 "fact is not there, say the bank will confirm it.\n\n"
             )
+        known = {k: v for k, v in vars(self.profile).items() if k != "asked" and v is not None}
+        note += (
+            f"Recommendation engine profile so far: {known or 'nothing yet'}"
+            + (f" (just recorded from the latest message: {filled})" if filled else "") + ". "
+            "If the latest message reveals anything NEW about needs, spend, UPI, travel, fees, income, existing "
+            "HDFC or PIXEL cards, invitation or debt trouble that is not in this profile, call "
+            "update_customer_profile first and follow its answer. Otherwise follow the ENGINE line below.\n"
+        )
+        if step and step["action"] == "recommend" and self.recommended and self.recommended != step["card"]:
+            self.recommended = step["card"]  # new information changed the best card
+        if step:
+            if step["action"] == "recommend" and len(said) > 0 and self.recommended == step["card"] and \
+                    reco.NAMES[step["card"]] in last_agent:
+                note += (f"ENGINE: you already recommended {reco.NAMES[step['card']]}. Answer the customer's "
+                         "question or objection; do not re-pitch; move to the close.\n\n")
+            else:
+                note += "ENGINE: " + reco.describe(step) + (
+                    " The engine has NOT recommended yet: do not suggest or name any card as a fit."
+                    if step["action"] == "ask" else "") + "\n\n"
+        else:
+            note += "\n"
         note += "Retrieved knowledge base. Use ONLY these facts for product details:\n\n" + self.kb.format(results)
         turn_ctx.add_message(role="system", content=note)
+
+    @function_tool
+    async def update_customer_profile(
+        self,
+        context: RunContext,
+        need: Optional[Literal["everyday", "groceries", "online_shopping", "dining", "travel", "upi", "premium"]] = None,
+        monthly_spend_rupees: Optional[float] = None,
+        upi_must: Optional[bool] = None,
+        reward: Optional[Literal["cashback", "points", "personalised", "lifestyle", "simple"]] = None,
+        travel_scope: Optional[Literal["domestic", "international"]] = None,
+        travel_frequency: Optional[Literal["occasional", "regular", "frequent"]] = None,
+        fee: Optional[Literal["ltf", "low", "mid", "premium"]] = None,
+        income_rupees: Optional[float] = None,
+        income_period: Optional[Literal["monthly", "yearly"]] = None,
+        age_years: Optional[int] = None,
+        employment: Optional[Literal["salaried", "self_employed"]] = None,
+        government_employee: Optional[bool] = None,
+        has_hdfc_card: Optional[bool] = None,
+        ever_had_pixel: Optional[bool] = None,
+        wants_app_managed: Optional[bool] = None,
+        premium_fee_ok: Optional[bool] = None,
+        infinia_invitation: Optional[bool] = None,
+        debt_trouble: Optional[bool] = None,
+    ) -> str:
+        """Card recommendation engine. Call it during discovery EVERY time the customer reveals
+        something about themselves; pass only what they just told you (leave the rest empty).
+        It returns the next question to ask, or the card to recommend. Always follow it.
+
+        Args:
+            need: Main spend: everyday (daily bills, fuel, general), groceries (kirana, household,
+                supermarket), online_shopping (Amazon, Flipkart, Myntra, Swiggy, Zomato), dining
+                (restaurants, movies, entertainment), travel (flights, hotels), upi (scans QR codes
+                to pay), premium (luxury lifestyle, golf, concierge).
+            monthly_spend_rupees: Monthly card spend in rupees exactly as stated, e.g. 35000 (not income).
+            upi_must: True if paying by UPI QR on the credit card is a must.
+            reward: cashback, points, personalised (choose own categories), lifestyle (privileges,
+                lounges), simple (no-fuss basic card).
+            travel_scope: domestic (within India) or international.
+            travel_frequency: occasional (1-2 trips a year), regular (every few months),
+                frequent (almost every month).
+            fee: ltf (lifetime free only), low (up to about 1,000 rupees a year), mid (up to about
+                2,500), premium (fine with high fees for top benefits).
+            income_rupees: Income amount in rupees exactly as stated, e.g. 90000 or 1800000.
+            income_period: monthly (salary) or yearly (ITR, CTC, per annum).
+            age_years: Customer's age in years.
+            employment: salaried or self_employed.
+            government_employee: True if a government / PSU employee, False if private sector.
+            has_hdfc_card: True if they already hold an HDFC Bank credit card.
+            ever_had_pixel: True if they ever held an HDFC PIXEL card.
+            wants_app_managed: True if they want to manage the card fully in a mobile app.
+            premium_fee_ok: True if fine with about 10,000 rupees a year for premium benefits.
+            infinia_invitation: True if HDFC Bank invited them for INFINIA.
+            debt_trouble: True if they struggle to repay existing loans or card dues.
+        """
+        def clean(v):  # LLMs sometimes send "null" / "" / "40k" instead of a value or a number
+            return None if v is None or str(v).strip().lower() in reco.NULLS | {""} else v
+
+        def rupees(v):
+            v = clean(v)
+            if v is None:
+                return None
+            try:
+                return float(str(v).replace(",", ""))
+            except ValueError:
+                return reco.parse_amount(str(v))
+
+        monthly_spend_rupees, income_rupees = rupees(monthly_spend_rupees), rupees(income_rupees)
+        age_years, income_period, employment = clean(age_years), clean(income_period), clean(employment)
+        given = dict(
+            need=need, spend=reco.amount_band(float(monthly_spend_rupees), "spend") if monthly_spend_rupees else None,
+            upi_must=upi_must, reward=reward, travel_scope=travel_scope,
+            travel_freq=travel_frequency, fee=fee, has_hdfc=has_hdfc_card, employment=employment,
+            govt_employee=government_employee,
+            prior_pixel=ever_had_pixel, digital_first=wants_app_managed, premium_ok=premium_fee_ok,
+            infinia_invite=infinia_invitation, debt_stress=debt_trouble,
+        )
+        if income_rupees:
+            amount = float(income_rupees)
+            text = "per year" if income_period == "yearly" else ("per month" if income_period == "monthly" else "")
+            given["income"] = reco.amount_band(
+                reco.monthly_income(amount, text, employment or self.profile.employment), "income")
+        if age_years:
+            given["age"] = reco.parse_age(str(age_years)) or None
+        last_asked = self.profile.asked[-1] if self.profile.asked else None
+        given = {k: v for k, v in given.items() if v is not None and str(v).strip().lower() not in reco.NULLS}
+        unheard = [k for k in given if not reco.has_evidence(k, self.recent_user_text[-300:], last_asked)]
+        bad = self.profile.update(**{k: v for k, v in given.items() if k not in unheard})
+        step = reco.next_step(self.profile)
+        log.info("RECO profile=%s step=%s", {k: v for k, v in vars(self.profile).items() if v is not None},
+                 step.get("card") or step.get("slot") or step["action"])
+        out = reco.describe(step)
+        if unheard:
+            out = f"(Not recorded, the customer has not said this yet: {unheard}. Never guess.) " + out
+        if bad:
+            out = f"(Ignored unknown values: {bad}.) " + out
+        if step["action"] == "recommend":
+            card = step["card"]
+            self.recommended = card
+            self.focus = [card] + [c for c in self.focus if c != card][:2]
+            facts = self.kb.retrieve(reco.NAMES[card], focus=[card], needs_text="")
+            out += "\n\nFacts for the pitch:\n" + self.kb.format(facts)
+        return out
 
     @function_tool
     async def search_knowledge_base(self, context: RunContext, query: str) -> str:
@@ -262,20 +396,24 @@ def groq_llm(model: str, **extra) -> openai.LLM:
     )
 
 
+def sarvam_llm() -> openai.LLM:
+    return openai.LLM(
+        model="sarvam-105b-conversations",
+        base_url="https://api.sarvam.ai/v1",
+        api_key=os.environ.get("SARVAM_API_KEY", ""),
+        temperature=0.4,
+        max_completion_tokens=400,
+    )
+
+
 def make_brain() -> llm.FallbackAdapter:
-    """gpt-oss-120b on Groq first. If it is rate-limited (free tier: 8,000 tokens/minute) or slow,
-    Sarvam-105B answers (fast, good with Hindi/Hinglish, uses Sarvam credits), then two more
-    open-source models on Groq."""
+    """Sarvam-105B first: fast, strong in Hindi/Hinglish, reliable tool calls, no daily token cap on
+    paid credits. Backups: gpt-oss-120b on Groq (free tier caps at 200k tokens/day and 8k/minute),
+    then two smaller open-source models on Groq."""
     return llm.FallbackAdapter(
         [
+            sarvam_llm(),
             groq_llm("openai/gpt-oss-120b", reasoning_effort="low"),
-            openai.LLM(
-                model="sarvam-105b-conversations",
-                base_url="https://api.sarvam.ai/v1",
-                api_key=os.environ.get("SARVAM_API_KEY", ""),
-                temperature=0.4,
-                max_completion_tokens=400,
-            ),
             groq_llm("qwen/qwen3.8-27b", extra_body={"reasoning_effort": "none"}),
             groq_llm("openai/gpt-oss-20b", reasoning_effort="low"),
         ],
