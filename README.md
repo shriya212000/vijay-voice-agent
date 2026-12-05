@@ -7,6 +7,8 @@ Vijay is an AI voice advisor that understands a customer's spending, recommends 
 
 > Independent demo built for an interview assignment. Not affiliated with or endorsed by HDFC Bank. No real application or callback is created. Product data comes from the provided product and FAQ documents.
 
+**Architecture slide (PowerPoint):** [docs/Vijay-Architecture.pptx](docs/Vijay-Architecture.pptx)
+
 ## What it handles
 
 | Scenario | How |
