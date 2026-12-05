@@ -4,82 +4,207 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vijay · AI Card Advisor</title>
-<meta name="description" content="Talk live to Vijay, an AI voice agent that recommends credit cards. Independent demo.">
+<meta name="description" content="Talk live to Vijay, an AI voice agent that recommends credit cards in English or Hindi. Independent demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  /* Design tokens: "deep navy ledger" style reference (Refero Styles) */
   :root {
-    --bg: #f6f7f9; --card: #ffffff; --ink: #14171c; --muted: #5d6675; --line: #e3e6eb;
-    --accent: #1f4fd1; --accent-ink: #ffffff; --agent: #eef2fd; --user: #f1f3f5;
-    --live: #12a150; --warn: #b54708; --danger: #c4302b;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0f1115; --card: #171a21; --ink: #e9ecf1; --muted: #9aa3b2; --line: #272b35;
-      --accent: #6d93ff; --accent-ink: #0b0d12; --agent: #1b2440; --user: #20242d;
-      --live: #3ccf7d; --warn: #f0a35e; --danger: #ff6b63;
-    }
+    --navy: #111a4a;        /* primary: CTAs, headings */
+    --ink: #12161e;         /* strong text */
+    --slate: #3b3e47;       /* body text */
+    --steel: #7c7f88;       /* muted text */
+    --fog: #a9acb6;         /* placeholders, icons */
+    --line: #e3e4e8;        /* hairlines */
+    --canvas: #f6f6f8;      /* page */
+    --white: #ffffff;       /* cards */
+    --sea-600: #44b48b;     /* live data */
+    --sea-700: #167e6c;
+    --sea-50: #e9f7f1;
+    --orange: #ec652b;      /* single high-signal accent: Vijay speaking */
+    --danger: #c4302b;
+    --radius: 8px;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --shadow-card:
+      0 0 0 1px rgba(17, 26, 74, .04),
+      0 1px 1px rgba(17, 26, 74, .03),
+      0 3px 6px rgba(17, 26, 74, .04),
+      0 10px 20px rgba(17, 26, 74, .05),
+      0 28px 48px rgba(17, 26, 74, .06);
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 40px; }
-  header h1 { font-size: 1.6rem; margin: 0 0 4px; letter-spacing: -0.01em; }
-  header p { margin: 0; color: var(--muted); }
-  .notice { margin: 16px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
-    background: var(--card); color: var(--muted); font-size: 0.88rem; }
-  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
-  .controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  button { font: inherit; border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; font-weight: 600; }
-  #start { background: var(--accent); color: var(--accent-ink); }
-  #end { background: transparent; color: var(--danger); border: 1px solid var(--line); }
-  #mute { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--canvas); color: var(--slate);
+    font: 400 16px/1.5 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top bar */
+  .top { background: var(--white); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--navy); font-weight: 600;
+    letter-spacing: -0.01em; font-size: 17px; }
+  .mark { width: 28px; height: 28px; border-radius: var(--radius); background: var(--navy);
+    display: grid; place-items: center; color: var(--white); font-size: 14px; font-weight: 600; }
+  .badge { font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+    color: var(--slate); background: var(--canvas); border: 1px solid var(--line);
+    padding: 6px 10px; border-radius: 9999px; }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: start; padding: 72px 0 40px; }
+  .eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+    color: var(--sea-700); margin: 0 0 18px; display: flex; align-items: center; gap: 8px; }
+  .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--sea-600); }
+  h1 { color: var(--navy); font-size: 52px; line-height: 1.08; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 20px; }
+  .lede { font-size: 18px; line-height: 1.5; color: var(--slate); margin: 0 0 32px; max-width: 30em; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line);
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 28px; }
+  .fact { background: var(--white); padding: 16px; }
+  .fact b { display: block; color: var(--navy); font: 500 20px/1.1 Inter, sans-serif; letter-spacing: -0.01em; margin-bottom: 4px; }
+  .fact span { font: 400 12px/1.4 var(--mono); color: var(--steel); }
+  .tips { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .tips li { display: flex; gap: 10px; font-size: 15px; color: var(--slate); }
+  .tips li::before { content: "→"; font-family: var(--mono); color: var(--sea-600); }
+
+  /* Call card */
+  .call { background: var(--white); border-radius: 12px; box-shadow: var(--shadow-card); overflow: hidden; }
+  .call-head { display: flex; align-items: center; gap: 16px; padding: 24px; border-bottom: 1px solid var(--line); }
+  .orb { position: relative; width: 56px; height: 56px; flex: none; border-radius: 50%; background: var(--navy);
+    display: grid; place-items: center; color: var(--white); font-weight: 600; font-size: 20px;
+    transition: background .25s; }
+  .orb::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid transparent; transition: border-color .25s; }
+  .orb.listening::after { border-color: var(--sea-600); }
+  .orb.thinking::after { border-color: var(--line); border-top-color: var(--navy); animation: spin 1s linear infinite; }
+  .orb.speaking { background: var(--orange); }
+  .orb.speaking::after { border-color: var(--orange); animation: ring 1.2s ease-out infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
+  .who-block { flex: 1; min-width: 0; }
+  .who-block .name { color: var(--ink); font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+  .state { font: 400 12px/1.4 var(--mono); color: var(--steel); text-transform: uppercase; letter-spacing: .06em; margin-top: 2px; }
+  .state.live { color: var(--sea-700); }
+  .state.speak { color: var(--orange); }
+  .langs { font: 400 12px/1 var(--mono); color: var(--steel); border: 1px solid var(--line); border-radius: 9999px; padding: 6px 10px; white-space: nowrap; }
+
+  .controls { display: flex; gap: 8px; padding: 16px 24px; border-bottom: 1px solid var(--line); background: #fbfbfc; }
+  button { font: 500 15px/1 Inter, sans-serif; border-radius: var(--radius); padding: 13px 20px; cursor: pointer;
+    border: 1px solid transparent; transition: background .15s, border-color .15s, opacity .15s; }
+  button:focus-visible { outline: 2px solid var(--sea-600); outline-offset: 2px; }
+  #start { background: var(--navy); color: var(--white); flex: 1; }
+  #start:hover:not(:disabled) { background: #1b2563; }
+  #mute { background: var(--white); color: var(--navy); border-color: var(--navy); }
+  #end { background: var(--white); color: var(--danger); border-color: var(--line); margin-left: auto; }
+  #end:hover { border-color: var(--danger); }
   button:disabled { opacity: .55; cursor: default; }
-  .status { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.95rem; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
-  .dot.listening { background: var(--live); }
-  .dot.thinking { background: var(--warn); }
-  .dot.speaking { background: var(--accent); animation: pulse 1s infinite; }
-  @keyframes pulse { 50% { transform: scale(1.5); opacity: .6; } }
-  .tips { margin: 14px 0 0; color: var(--muted); font-size: 0.9rem; }
-  .tips li { margin: 2px 0; }
-  #log { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; min-height: 120px; }
-  .msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; white-space: pre-wrap; word-wrap: break-word; }
-  .msg .who { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 2px; }
-  .agent { background: var(--agent); align-self: flex-start; }
-  .user { background: var(--user); align-self: flex-end; }
-  .empty { color: var(--muted); font-size: 0.92rem; }
-  footer { margin-top: 18px; color: var(--muted); font-size: 0.8rem; }
-  .hidden { display: none; }
+
+  #log { height: 380px; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
+  .empty { margin: auto; text-align: center; color: var(--fog); font-size: 14px; max-width: 22em; }
+  .empty code { font-family: var(--mono); font-size: 12px; color: var(--sea-700); background: var(--sea-50); padding: 2px 6px; border-radius: 4px; }
+  .msg { max-width: 85%; padding: 10px 14px; border-radius: var(--radius); white-space: pre-wrap; word-wrap: break-word; font-size: 15px; line-height: 1.5; }
+  .msg .who { display: block; font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .agent { align-self: flex-start; background: var(--canvas); color: var(--ink); border: 1px solid var(--line); }
+  .agent .who { color: var(--navy); }
+  .user { align-self: flex-end; background: var(--navy); color: var(--white); }
+  .user .who { color: #b9bdd6; }
+
+  .notice { padding: 14px 24px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.5; color: var(--steel); }
+
+  /* Capabilities */
+  .caps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 32px 0 72px; }
+  .cap { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .cap .n { font: 500 12px/1 var(--mono); color: var(--sea-700); margin-bottom: 14px; }
+  .cap h3 { margin: 0 0 6px; color: var(--navy); font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
+  .cap p { margin: 0; font-size: 14px; color: var(--steel); }
+
+  footer { border-top: 1px solid var(--line); background: var(--white); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding-top: 24px; padding-bottom: 24px; font-size: 13px; color: var(--steel); }
+  footer .stack { font-family: var(--mono); font-size: 12px; }
+  .hidden { display: none !important; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 32px; padding: 40px 0 24px; }
+    h1 { font-size: 40px; letter-spacing: -0.02em; }
+    .caps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 16px; }
+    h1 { font-size: 32px; }
+    .lede { font-size: 16px; margin-bottom: 0; }
+    .facts, .tips { display: none; }
+    .hero { gap: 24px; padding-top: 32px; }
+    .caps { grid-template-columns: 1fr; padding-bottom: 40px; }
+    .call-head, .controls, #log, .notice { padding-left: 16px; padding-right: 16px; }
+    .langs { display: none; }
+    #log { height: 340px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .orb::after { animation: none !important; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Talk to Vijay</h1>
-    <p>An AI voice advisor that finds the right credit card for you, in English or Hindi.</p>
-  </header>
-
-  <div class="notice">
-    Independent demo built for an interview assignment. Not affiliated with or endorsed by HDFC Bank.
-    No real application or callback is created. Please don't share PAN, Aadhaar, OTP or card numbers.
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="mark">V</span>Vijay · AI Card Advisor</div>
+    <span class="badge">Demo</span>
   </div>
+</header>
 
-  <div class="panel">
-    <div class="controls">
-      <button id="start">Start call</button>
-      <button id="mute" class="hidden">Mute</button>
-      <button id="end" class="hidden">End call</button>
-      <div class="status"><span class="dot" id="dot"></span><span id="state">Not connected</span></div>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Live voice agent</p>
+      <h1>Find the right credit card, just by talking.</h1>
+      <p class="lede">Tell Vijay how you spend. He asks a few quick questions, recommends the best fit from 10 credit cards, explains fees and rewards, and answers your questions, in English or Hindi.</p>
+      <div class="facts">
+        <div class="fact"><b>10 cards</b><span>non-co-branded catalogue</span></div>
+        <div class="fact"><b>109 FAQs</b><span>answered from the docs</span></div>
+        <div class="fact"><b>EN · हिंदी</b><span>switch any time</span></div>
+      </div>
+      <ul class="tips">
+        <li>Allow microphone access when your browser asks.</li>
+        <li>Say where you spend, roughly how much, and what you want: cashback, travel, no annual fee.</li>
+        <li>Interrupt him any time, just start speaking.</li>
+      </ul>
     </div>
-    <ul class="tips">
-      <li>Allow microphone access when your browser asks.</li>
-      <li>Tell Vijay where you spend, roughly how much, and what you want: cashback, travel, no annual fee…</li>
-      <li>You can interrupt him any time, just start speaking.</li>
-    </ul>
-    <div id="log"><div class="empty" id="empty">The conversation transcript will appear here.</div></div>
-  </div>
 
-  <footer>Stack: Sarvam Saaras (speech-to-text), gpt-oss on Groq (LLM), Sarvam Bulbul (text-to-speech), LiveKit Agents (real-time voice).</footer>
-</div>
+    <div class="call" aria-label="Call with Vijay">
+      <div class="call-head">
+        <div class="orb" id="orb" aria-hidden="true">V</div>
+        <div class="who-block">
+          <div class="name">Vijay</div>
+          <div class="state" id="state" role="status" aria-live="polite">Not connected</div>
+        </div>
+        <span class="langs">EN / HI</span>
+      </div>
+      <div class="controls">
+        <button id="start">Start call</button>
+        <button id="mute" class="hidden">Mute</button>
+        <button id="end" class="hidden">End call</button>
+      </div>
+      <div id="log" aria-live="polite">
+        <div class="empty" id="empty">The live transcript appears here.<br><br>Try saying <code>I shop online a lot and want cashback</code></div>
+      </div>
+      <div class="notice">
+        Independent demo built for an interview assignment. Not affiliated with or endorsed by HDFC Bank.
+        No real application or callback is created. Please don't share PAN, Aadhaar, OTP or card numbers.
+      </div>
+    </div>
+  </section>
+
+  <section class="caps" aria-label="What Vijay can do">
+    <div class="cap"><div class="n">01</div><h3>Recommends a card</h3><p>Matches your spending and fee preference to the best-fit card.</p></div>
+    <div class="cap"><div class="n">02</div><h3>Explains the details</h3><p>Fees, waivers, rewards and eligibility, from verified product sheets.</p></div>
+    <div class="cap"><div class="n">03</div><h3>Handles doubts</h3><p>Annual fee worries, interest, lifetime-free questions and more.</p></div>
+    <div class="cap"><div class="n">04</div><h3>Books a callback</h3><p>Reads your details back, then saves your interest (demo only).</p></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Vijay · real-time voice agent demo</span>
+    <span class="stack">Sarvam Saaras (STT) · gpt-oss on Groq (LLM) · Sarvam Bulbul (TTS) · LiveKit Agents</span>
+  </div>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/livekit-client@2.24.1/dist/livekit-client.umd.js"></script>
 <script>
@@ -91,7 +216,8 @@ const bubbles = new Map();
 
 function setState(text, cls) {
   $("state").textContent = text;
-  $("dot").className = "dot " + (cls || "");
+  $("state").className = "state" + (cls === "speaking" ? " speak" : cls ? " live" : "");
+  $("orb").className = "orb " + (cls || "");
 }
 
 function bubble(id, who, isAgent) {
@@ -106,6 +232,8 @@ function bubble(id, who, isAgent) {
   }
   return el.querySelector(".text");
 }
+
+function scroll() { $("log").scrollTop = $("log").scrollHeight; }
 
 async function start() {
   $("start").disabled = true;
@@ -126,11 +254,11 @@ async function start() {
     room.on(RoomEvent.TrackSubscribed, (track) => {
       if (track.kind === Track.Kind.Audio) document.body.appendChild(track.attach());
     });
-    room.on(RoomEvent.ParticipantAttributesChanged, (changed, p) => {
+    room.on(RoomEvent.ParticipantAttributesChanged, (changed) => {
       const s = changed["lk.agent.state"];
       if (!s) return;
-      const map = { listening: ["Listening…", "listening"], thinking: ["Thinking…", "thinking"],
-                    speaking: ["Vijay is speaking", "speaking"], initializing: ["Vijay is joining…", ""] };
+      const map = { listening: ["Listening", "listening"], thinking: ["Thinking", "thinking"],
+                    speaking: ["Speaking", "speaking"], initializing: ["Joining…", ""] };
       const [t, c] = map[s] || [s, ""];
       setState(t, c);
     });
@@ -153,7 +281,7 @@ async function start() {
     $("start").classList.add("hidden");
     $("end").classList.remove("hidden");
     $("mute").classList.remove("hidden");
-    setState("Vijay is joining…");
+    setState("Joining…");
     try {
       await room.localParticipant.setMicrophoneEnabled(true);
     } catch (e) {
@@ -161,12 +289,10 @@ async function start() {
     }
   } catch (e) {
     console.error(e);
-    setState("Could not connect. Please check microphone permission and try again.");
+    setState("Could not connect, check mic permission");
     $("start").disabled = false;
   }
 }
-
-function scroll() { window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); }
 
 function endUi() {
   setState("Call ended");
@@ -175,6 +301,7 @@ function endUi() {
   $("start").classList.remove("hidden");
   $("end").classList.add("hidden");
   $("mute").classList.add("hidden");
+  muted = false; $("mute").textContent = "Mute";
   document.querySelectorAll("audio").forEach((a) => a.remove());
 }
 
