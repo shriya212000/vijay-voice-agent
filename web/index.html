@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vijay · AI Card Advisor</title>
+<title>Vijay · AI Credit Card Advisor for HDFC Bank cards</title>
 <meta name="description" content="Talk live to Vijay, an AI voice agent that recommends credit cards in English or Hindi. Independent demo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +37,8 @@
     font: 800 20px/1 var(--display); letter-spacing: -0.01em; }
   .mark { width: 36px; height: 36px; border-radius: 12px; background: var(--coral);
     display: grid; place-items: center; color: var(--white); font: 800 18px/1 var(--display); }
+  .brand .for { color: var(--coral); }
+  @media (max-width: 520px) { .brand { font-size: 16px; } .brand .for { display: block; font-size: 13px; margin-top: 3px; } }
   .badge { font-size: 14px; font-weight: 600; color: var(--ink); background: var(--white);
     padding: 8px 16px; border-radius: var(--pill); }
 
@@ -144,7 +146,7 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><span class="mark">V</span>Vijay · AI Card Advisor</div>
+    <div class="brand"><span class="mark">V</span><span>Vijay · AI Credit Card Advisor <span class="for">for HDFC Bank cards</span></span></div>
     <span class="badge">Demo</span>
   </div>
 </header>
