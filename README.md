@@ -13,7 +13,7 @@ Vijay is an AI voice advisor that understands a customer's spending, recommends 
 
 | Scenario | How |
 |---|---|
-| Pitch a card based on needs and profile | A deterministic recommendation engine (`recommender.py`) decides which question to ask next and which card to recommend. It asks the follow-ups a good advisor would (everyday → "is UPI a must?"; travel → "domestic or international? how often?"; PIXEL → "do you already have an HDFC card? ever held PIXEL?"; premium → "INFINIA invitation?", "is a 10,000 fee okay?"), checks published eligibility (age, salaried or self-employed, monthly salary or ITR, government vs private for Regalia Gold), applies the rulebook's hard gates, and only then recommends one card with reasons. Tested on 26,000+ simulated customers (0 rule violations, also with partial answers), 50 hand-written personas (50/50) and full LLM-vs-LLM conversations |
+| Pitch a card based on needs and profile | A deterministic recommendation engine (`recommender.py`) decides which question to ask next and which card to recommend. It asks the follow-ups a good advisor would (everyday → "is UPI a must?"; travel → "domestic or international? how often?"; PIXEL → "do you already have an HDFC card? ever held PIXEL?"; premium → "INFINIA invitation?", "is a 10,000 fee okay?"), checks published eligibility (age, salaried or self-employed, monthly salary or ITR, government vs private for Regalia Gold), applies the rulebook's hard gates, and only then recommends one card with reasons. Tested on 26,000+ simulated customers (0 rule violations, also with partial answers), 50 hand-written personas (50/50), 55 English/Hinglish/Hindi answer-parsing cases, and 100 full LLM-vs-LLM conversations with random customers (88–91/100 in the latest rounds; most remaining misses are the simulated customer misstating its own facts) |
 | Explain features, fees, rewards, eligibility | RAG with card focus: remembers which card is being discussed, filters out other cards' facts; a verified fee table is always in context. Tested on 140 retrieval cases + 12 live answers |
 | Handle objections | Prompt playbook plus FAQ retrieval (fees, waivers, interest, lifetime-free vs waiver, …) |
 | Capture interest and details | `check_contact_details` runs fixed rules on the name and Indian mobile number (10 digits, starts 6-9, no dummy or sequence numbers, spoken digits in English/Hindi understood), then read-back, then `save_lead` (which re-checks) |
@@ -67,8 +67,10 @@ scripts/answer_test.py  Live LLM answers checked for right / wrong-card numbers
 scripts/flow_test.py  Text-mode end-to-end test of the real agent (tools run for real)
 scripts/simulate.py   Text-only conversation simulator
 scripts/reco_test.py  Engine stress test: 1,120 exhaustive + N random simulated customers vs 10 rulebook invariants
-scripts/persona_test.py  40 hand-written personas (tests/reco_personas.py) with the expected card
+scripts/persona_test.py  50 hand-written personas (tests/reco_personas.py) with the expected card
 scripts/conversation_test.py  Real Vijay vs an LLM playing the customer; checks card + questions asked
+scripts/random_conversations.py  100 random customers (English/Hinglish/Hindi) vs real Vijay; checks card, recorded answers, loops
+scripts/parse_test.py  Answer parser cases: amounts in words, Hindi numbers, yes/no, salary vs spend vs fee
 Dockerfile        Container used by LiveKit Cloud (`lk agent create` / `lk agent deploy`)
 ```
 

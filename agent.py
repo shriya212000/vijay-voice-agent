@@ -18,10 +18,11 @@ and deterministic name / Indian mobile number checks before a lead is saved.
 import asyncio
 import datetime
 import json
+import re
 import logging
 import os
 import pathlib
-from typing import Literal, Optional
+from typing import Literal, Optional, Union
 
 from dotenv import load_dotenv
 
@@ -132,7 +133,11 @@ class CardSalesAgent(Agent):
 
         # 0) recommendation engine: record clear yes/no answers deterministically, get its next step
         filled = reco.auto_fill(self.profile, user_text)
+        self.parsed_this_turn = set(filled)  # read straight from the customer's words: the LLM may not overwrite
+        self.parsed_ever = getattr(self, "parsed_ever", set()) | set(filled)
         step = reco.next_step(self.profile) if self.profile.need else None
+        if not self.profile.need and len(said) >= 2:  # greeting done: discovery must start with the need question
+            step = reco.next_step(self.profile)
         if step and step["action"] == "recommend" and not self.recommended:
             self.recommended = step["card"]
             self.focus = [step["card"]] + [c for c in self.focus if c != step["card"]][:2]
@@ -168,14 +173,36 @@ class CardSalesAgent(Agent):
             "HDFC or PIXEL cards, invitation or debt trouble that is not in this profile, call "
             "update_customer_profile first and follow its answer. Otherwise follow the ENGINE line below.\n"
         )
+        slot_now = step.get("slot") if step and step["action"] == "ask" else None
+        self.same_slot_turns = getattr(self, "same_slot_turns", 0) + 1 if slot_now and slot_now == getattr(self, "last_slot", None) else 0
+        self.last_slot = slot_now
+        if self.same_slot_turns >= 1:
+            note += (f"IMPORTANT: the engine is still waiting for '{slot_now}'. If the customer's latest message answers it, "
+                     f"in any language, you MUST call update_customer_profile with that field now, before you reply. If it "
+                     "does not, ask that one question again briefly, offering the options. Do not ask anything else and do "
+                     "not repeat what they already told you.\n")
         if step and step["action"] == "recommend" and self.recommended and self.recommended != step["card"]:
             self.recommended = step["card"]  # new information changed the best card
         if step:
             if step["action"] == "recommend" and len(said) > 0 and self.recommended == step["card"] and \
                     reco.NAMES[step["card"]] in last_agent:
+                alt = step.get("trade_off")
                 note += (f"ENGINE: you already recommended {reco.NAMES[step['card']]}. Answer the customer's "
-                         "question or objection; do not re-pitch; move to the close.\n\n")
+                         "question or objection briefly; do not re-pitch or repeat earlier sentences; move to the close. "
+                         "If they ask for another option, "
+                         + (f"the only alternative you may offer is {reco.NAMES[alt]} (the engine's trade-off). "
+                            if alt else f"say {reco.NAMES[step['card']]} is the best match for what they told you. ")
+                         + "If they repeat the same point, do not repeat your answer: ask one short question about what "
+                         "is still missing for them. "
+                         + "Never suggest any other card yourself. If they tell you something NEW about their needs, "
+                         "fees or eligibility, call update_customer_profile and follow its answer.\n\n")
+            elif step["action"] == "stop" and getattr(self, "stop_told", False):
+                note += ("ENGINE: you have ALREADY explained that no card fits. Do not explain it again. Help with what "
+                         "the customer asks now: if they want a callback or advisor, take their name and mobile and use "
+                         "the callback tools; if they want to end, close politely.\n\n")
             else:
+                if step["action"] == "stop":
+                    self.stop_told = True
                 note += "ENGINE: " + reco.describe(step) + (
                     " The engine has NOT recommended yet: do not suggest or name any card as a fit."
                     if step["action"] == "ask" else "") + "\n\n"
@@ -188,24 +215,24 @@ class CardSalesAgent(Agent):
     async def update_customer_profile(
         self,
         context: RunContext,
-        need: Optional[Literal["everyday", "groceries", "online_shopping", "dining", "travel", "upi", "premium"]] = None,
-        monthly_spend_rupees: Optional[float] = None,
-        upi_must: Optional[bool] = None,
-        reward: Optional[Literal["cashback", "points", "personalised", "lifestyle", "simple"]] = None,
-        travel_scope: Optional[Literal["domestic", "international"]] = None,
-        travel_frequency: Optional[Literal["occasional", "regular", "frequent"]] = None,
-        fee: Optional[Literal["ltf", "low", "mid", "premium"]] = None,
-        income_rupees: Optional[float] = None,
-        income_period: Optional[Literal["monthly", "yearly"]] = None,
-        age_years: Optional[int] = None,
-        employment: Optional[Literal["salaried", "self_employed"]] = None,
-        government_employee: Optional[bool] = None,
-        has_hdfc_card: Optional[bool] = None,
-        ever_had_pixel: Optional[bool] = None,
-        wants_app_managed: Optional[bool] = None,
-        premium_fee_ok: Optional[bool] = None,
-        infinia_invitation: Optional[bool] = None,
-        debt_trouble: Optional[bool] = None,
+        need: Optional[Union[Literal["everyday", "groceries", "online_shopping", "dining", "travel", "upi", "premium"], str]] = None,
+        monthly_spend_rupees: Optional[Union[float, str]] = None,
+        upi_must: Optional[Union[bool, str]] = None,
+        reward: Optional[Union[Literal["cashback", "points", "personalised", "lifestyle", "simple"], str]] = None,
+        travel_scope: Optional[Union[Literal["domestic", "international"], str]] = None,
+        travel_frequency: Optional[Union[Literal["occasional", "regular", "frequent"], str]] = None,
+        fee: Optional[Union[Literal["ltf", "low", "mid", "premium"], str]] = None,
+        income_rupees: Optional[Union[float, str]] = None,
+        income_period: Optional[Union[Literal["monthly", "yearly"], str]] = None,
+        age_years: Optional[Union[int, str]] = None,
+        employment: Optional[Union[Literal["salaried", "self_employed"], str]] = None,
+        government_employee: Optional[Union[bool, str]] = None,
+        has_hdfc_card: Optional[Union[bool, str]] = None,
+        ever_had_pixel: Optional[Union[bool, str]] = None,
+        wants_app_managed: Optional[Union[bool, str]] = None,
+        premium_fee_ok: Optional[Union[bool, str]] = None,
+        infinia_invitation: Optional[Union[bool, str]] = None,
+        debt_trouble: Optional[Union[bool, str]] = None,
     ) -> str:
         """Card recommendation engine. Call it during discovery EVERY time the customer reveals
         something about themselves; pass only what they just told you (leave the rest empty).
@@ -269,6 +296,23 @@ class CardSalesAgent(Agent):
         last_asked = self.profile.asked[-1] if self.profile.asked else None
         given = {k: v for k, v in given.items() if v is not None and str(v).strip().lower() not in reco.NULLS}
         unheard = [k for k in given if not reco.has_evidence(k, self.recent_user_text[-300:], last_asked)]
+        given = {k: v for k, v in given.items()
+                 if k not in getattr(self, "parsed_this_turn", set()) or getattr(self.profile, k) is None}
+        latest = self.recent_user_text.split(" | ")[-1]
+        for k in ("spend", "income"):  # amounts: trust the deterministic parser over the LLM's arithmetic
+            words = reco.INCOME_WORDS if k == "income" else reco.SPEND_WORDS
+            if k in given and (re.search(words, latest, re.I) or last_asked == k):
+                parsed = reco.parse_answer(k, latest, employment or self.profile.employment)
+                if parsed:
+                    given[k] = parsed
+        if given.get("has_hdfc") is True and (re.search(reco.NO, latest, re.I) or not (
+                last_asked == "has_hdfc" or re.search(reco.HAS_HDFC_YES, latest, re.I))):
+            given.pop("has_hdfc")  # e.g. "no INFINIA invitation" is not "I hold an HDFC card"
+        for k in ("has_hdfc", "prior_pixel"):  # card-holding answers read by the parser stay as the customer said them
+            if k in given and k in getattr(self, "parsed_ever", set()):
+                given.pop(k)
+        if "spend" in given and reco.income_only(latest):
+            given.pop("spend")  # the customer gave a salary, not a spend figure
         bad = self.profile.update(**{k: v for k, v in given.items() if k not in unheard})
         step = reco.next_step(self.profile)
         log.info("RECO profile=%s step=%s", {k: v for k, v in vars(self.profile).items() if v is not None},

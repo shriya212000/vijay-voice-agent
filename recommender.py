@@ -27,6 +27,7 @@ How it decides (all from the product rulebook and product fact sheets):
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 
 FR, MB, MIL = "FREEDOM", "MONEYBACK+", "MILLENNIA"
@@ -156,15 +157,18 @@ EVIDENCE = {
 
 L, R_ = r"(?<![\w\u0900-\u097F])", r"(?![\w\u0900-\u097F])"  # word edges that also work for Devanagari
 YES = (r"^\W*(yes|yeah|yep|yup|haan|han|ha|ji haan|ji|sure|of course|correct|right|definitely|absolutely|"
-       r"i (already )?(do|have|did|hold|own|use)|already|हाँ|हां|जी|जी हाँ|बिल्कुल|ज़रूर|जरूर)" + R_)
+       r"i (already )?(do|have|did|hold|own|use)(?!\s*(not|n'?t|never)\b)|already|हाँ|हां|जी|जी हाँ|बिल्कुल|ज़रूर|जरूर)(?!\W*(nahi|nahin|no\b|not\b|नहीं|नही))" + R_)
 CARD_WORDS = r"hdfc|millennia|regalia|freedom|money ?back|pixel|diners|infinia|एचडीएफसी"
 HAS_HDFC_YES = rf"\b(already|i|we) (have|hold|own|use|got)\b.*\b({CARD_WORDS})|\b({CARD_WORDS})\b.*\b(card )?(hai|है)\b"
+HAS_HDFC_YES += rf"|(mere paas|mere pas|मेरे पास|हमारे पास)\W.{{0,40}}({CARD_WORDS.replace('pixel|', '').replace('infinia|', '')})"
 NO = L + r"(no|nope|nah|nahi|nahin|never|don'?t|do not|haven'?t|have not|didn'?t|not really|नहीं|नही|कभी नहीं|ना)" + R_
 NO_CARD_EVER = (r"never had (a|any) (credit )?card|first (credit )?card|no credit card|don'?t have (a|any) (credit )?card|"
                 r"pehla card|koi card nahi|पहला कार्ड|कोई (भी )?(क्रेडिट )?कार्ड नहीं")
 PRIOR_PIXEL_YES = (r"(had|held|used|closed|cancel\w*|surrender\w*|tha|thi|था|थी|लिया था)\W+(\w+\W+){0,5}(pixel|पिक्सेल|पिक्सल)|"
                    r"(pixel|पिक्सेल|पिक्सल)\W+(\w+\W+){0,6}(had|held|closed|cancel\w*|surrender\w*|tha|thi|था|थी|बंद)")
-PRIOR_PIXEL_NO = r"(never|not|n'?t|nahi|नहीं)\W+(\w+\W+){0,3}(had|held|used|liya|लिया)\W+(\w+\W+){0,3}(pixel|पिक्सेल)"
+PRIOR_PIXEL_NO = (r"(never|not|n'?t|nahi|नहीं)\W+(\w+\W+){0,3}(had|held|used|liya|लिया)\W+(\w+\W+){0,3}(pixel|पिक्सेल)|"
+                  r"(never|kabhi|कभी)\b.{0,40}(pixel|पिक्सेल|पिक्सल).{0,30}(nahi|नहीं|नही)|"
+                  r"(pixel|पिक्सेल|पिक्सल).{0,30}(nahi|नहीं|नही)\W*(liya|rakha|raha|tha|लिया|रखा|रहा|था)")
 YES_NO_SLOTS = ("upi_must", "has_hdfc", "prior_pixel", "premium_ok", "infinia_invite", "digital_first", "debt_stress")
 
 
@@ -179,14 +183,45 @@ NUM_WORDS = {
     "पच्चीस": 25, "तीस": 30, "चालीस": 40, "पचास": 50, "साठ": 60, "सत्तर": 70, "अस्सी": 80, "डेढ़": 1.5, "ढाई": 2.5,
 }
 SCALE = {"k": 1e3, "thousand": 1e3, "hazaar": 1e3, "hazar": 1e3, "हज़ार": 1e3, "हजार": 1e3,
+         "million": 1e6, "millions": 1e6, "mn": 1e6, "billion": 1e9,
          "lpa": 1e5, "crore": 1e7, "cr": 1e7, "करोड़": 1e7,
          "lakh": 1e5, "lakhs": 1e5, "lac": 1e5, "lacs": 1e5, "लाख": 1e5, "l": 1e5}
+# Hindi numbers 1-99, Devanagari and the common Roman spellings ("painsath saal", "पैंसठ साल")
+_HI = ("एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस "
+       "तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस "
+       "उनतालीस चालीस इकतालीस बयालीस तैंतालीस चवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन "
+       "तिरपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर "
+       "सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उन्यासी अस्सी इक्यासी बयासी तिरासी "
+       "चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी नब्बे इक्यानवे बानवे तिरानवे चौरानवे पचानवे छियानवे सत्तानवे "
+       "अट्ठानवे निन्यानवे").split()
+_HI_ROMAN = ("ek do teen char paanch chhe saat aath nau das gyarah barah terah chaudah pandrah solah satrah atharah "
+             "unnis bees ikkis bais teis chaubis pachchis chhabbis sattais atthais untis tees iktis battis taintis "
+             "chautis paintis chhattis saintis adtis untalis chalis iktalis bayalis taintalis chauvalis paintalis "
+             "chhiyalis saintalis adtalis unchas pachas ikyavan baavan tirpan chauvan pachpan chhappan sattavan "
+             "atthavan unsath saath iksath baasath tirsath chaunsath painsath chhiyasath sadsath adsath unhattar "
+             "sattar ikhattar bahattar tihattar chauhattar pachhattar chhihattar satahattar athahattar unyasi assi "
+             "ikyasi bayasi tirasi chaurasi pachasi chhiyasi sattasi atthasi navasi nabbe ikyanve baanve tiranve "
+             "chauranve pachanve chhiyanve sattanve atthanve ninyanve").split()
+for _n, (_d, _r) in enumerate(zip(_HI, _HI_ROMAN), start=1):
+    NUM_WORDS.setdefault(unicodedata.normalize("NFC", _d), _n)
+    NUM_WORDS.setdefault(_r, _n)
+NUM_WORDS.update({unicodedata.normalize("NFC", k): v for k, v in {
+    "अठाईस": 28, "अट्ठाइस": 28, "उन्तीस": 29, "इकत्तीस": 31, "बत्तिस": 32, "तेंतीस": 33, "तैंतिस": 33, "चौंतिस": 34,
+    "पैंतिस": 35, "छत्तिस": 36, "सैंतिस": 37, "अड़तिस": 38, "उन्तालीस": 39, "इकतालिस": 41, "बयालिस": 42,
+    "पैंतालिस": 45, "सैंतालिस": 47, "अड़तालिस": 48, "उनपचास": 49, "चव्वन": 54, "छप्पन": 56, "सत्तावन": 57,
+    "अठावन": 58, "इकसठ": 61, "बासठ": 62, "चौसठ": 64, "पैसठ": 65, "छियासठ": 66, "सड़सठ": 67, "अढ़सठ": 68,
+    "उन्हत्तर": 69, "चौबिस": 24, "पच्चिस": 25, "छब्बिस": 26, "सत्ताइस": 27, "इक्कीस": 21, "बाइस": 22, "तेइस": 23,
+    "athais": 28, "atthaees": 28, "unatees": 29, "tees": 30, "chhabees": 26, "sattaees": 27, "chaubees": 24,
+    "pachchees": 25, "battees": 32, "paintalis": 45, "chhappan": 56}.items()})
+NUM_WORDS.update({"पांच": 5, "छः": 6, "छे": 6, "panch": 5, "chhah": 6, "chaar": 4, "gyaarah": 11, "baarah": 12,
+                  "pachis": 25, "pachees": 25, "chaalis": 40, "chalees": 40, "pachaas": 50, "pachpan": 55,
+                  "paintees": 35, "painsath": 65, "saath": 60, "sattar": 70, "assi": 80, "nabbe": 90})
 
 
-def parse_amount(text: str) -> float | None:
+def parse_amount(text: str, minimum: float = 1000) -> float | None:
     """Rupee amount in English / Hinglish / Hindi words or digits: '40k', 'forty thousand',
     '1.5 lakh', 'one and a half lakh', 'two lakh fifty thousand', 'bees hazaar', 'डेढ़ लाख', '35,000'."""
-    toks = re.findall(r"\d[\d,]*(?:\.\d+)?|[^\s\d,.;:!?+\-()/]+", (text or "").lower())
+    toks = re.findall(r"\d[\d,]*(?:\.\d+)?|[^\s\d,.;:!?+\-()/।]+", unicodedata.normalize("NFC", (text or "").lower()))
     total, cur = 0.0, None
     for i, t in enumerate(toks):
         nxt = toks[i + 1] if i + 1 < len(toks) else ""
@@ -197,17 +232,49 @@ def parse_amount(text: str) -> float | None:
                 cur = (cur or 0) + 1
         elif t == "and":
             continue
+        elif t in ("hundred", "sau", "सौ") and cur is not None:
+            cur *= 100
         elif t in NUM_WORDS:
             cur = (cur or 0) + NUM_WORDS[t]
         elif t in SCALE and (cur is not None or total):
             total += (cur if cur is not None else 1) * SCALE[t]
             cur = None
         else:
-            if total or (cur or 0) >= 1000:
+            if total or (cur or 0) >= minimum:
                 break
             cur = None
     amount = total + (cur or 0) if total else cur
-    return amount if amount and amount >= 1000 else None
+    return amount if amount and amount >= minimum else None
+
+
+SPEND_WORDS = r"spend|spent|kharch|खर्च|card|pay|bill|shop|purchase|use"
+INCOME_WORDS = r"salary|income|earn|kamai|kamat|take.?home|in.?hand|ctc|package|itr|tax return|सैलरी|तनख्वाह|वेतन|आय|कमाई|आमदनी|कमाता"
+
+
+def pick_amount(text: str, slot: str) -> float | None:
+    """'My salary is 1.75 lakh and I spend about 15,000 on cards' -> 15,000 for spend, 1.75 lakh for income."""
+    parts = [c for c in re.split(r",\s|;|\.\s|\band\b|\baur\b|\bbut\b|\bwhile\b|और|लेकिन|पर मैं|par main", text or "", flags=re.I)
+             if parse_amount(c)]
+    if len(parts) > 1:
+        want, avoid = (SPEND_WORDS, INCOME_WORDS) if slot == "spend" else (INCOME_WORDS, SPEND_WORDS)
+        best = [c for c in parts if re.search(want, c, re.I) and not re.search(avoid, c, re.I)]
+        if best:
+            return parse_amount(best[0])
+    return parse_amount(text)
+
+
+def income_only(text: str) -> bool:
+    """The amounts in this message are about salary / income, none about spending."""
+    parts = [c for c in re.split(r",\s|;|\.\s|\band\b|\baur\b|\bbut\b|और|लेकिन", text or "", flags=re.I) if parse_amount(c)]
+    return bool(parts) and all(re.search(INCOME_WORDS, c, re.I) and not re.search(SPEND_WORDS, c, re.I) for c in parts)
+
+
+def fee_from_amount(text: str) -> str | None:
+    """'do hazaar paanch sau tak' -> mid. Fee bands: up to ~1,000 low, up to ~2,500 mid, more premium."""
+    amt = parse_amount(text, minimum=1)
+    if amt is None or amt < 100:
+        return None
+    return "low" if amt <= 1500 else "mid" if amt <= 5000 else "premium"
 
 
 def amount_band(amount: float, kind: str) -> str:
@@ -230,11 +297,11 @@ def monthly_income(amount: float, text: str, employment: str | None) -> float:
 
 
 def parse_age(text: str) -> str | None:
-    t = (text or "").lower()
+    t = unicodedata.normalize("NFC", (text or "").lower())
     m = re.search(r"\b(1[5-9]|[2-9]\d)\b", t)
     age = int(m.group(1)) if m else None
     if age is None:
-        words = [NUM_WORDS[w] for w in re.findall(r"[^\W\d_]+", t) if w in NUM_WORDS and NUM_WORDS[w] >= 1 and w not in ("a", "an")]
+        words = [NUM_WORDS[w] for w in re.findall(r"[^\s\d,.;:!?()\-।]+", t) if w in NUM_WORDS and NUM_WORDS[w] >= 1 and w not in ("a", "an")]
         age = int(sum(words[:2])) if words and 15 <= sum(words[:2]) < 100 else None
     if age is None:
         return None
@@ -243,41 +310,56 @@ def parse_age(text: str) -> str | None:
 
 
 CHOICES = {  # checked in order; first match wins
+    "need": [("premium", r"premium|luxury|concierge|golf|लग्ज़री|प्रीमियम"),
+             ("travel", r"travel|flight|hotel|trip|yatra|safar|यात्रा|ट्रैवल|सफ़र|सफर|फ्लाइट|होटल"),
+             ("dining", r"dining|restaurant|food|swiggy|zomato|movie|khana|खाना|खाने|रेस्टोरेंट|फ़िल्म|फिल्म|मूवी"),
+             ("online_shopping", r"online|amazon|flipkart|myntra|ऑनलाइन|e-?commerce"),
+             ("groceries", r"grocer|supermarket|kirana|किराना|किराने|ग्रोसरी|household|घर का सामान|घरेलू सामान"),
+             ("upi", r"\bupi\b|\bqr\b|scan|यूपीआई|स्कैन"),
+             ("everyday", r"everyday|every day|daily|fuel|petrol|bill|recharge|rozmarra|रोज़|रोज|पेट्रोल|बिल|रिचार्ज")],
     "fee": [("low", r"(don'?t|do not|not|no|never|avoid)\W+(\w+\W+){0,3}(high|premium|expensive|big|much)"),
-            ("ltf", r"lifetime|life time|no (annual |joining )?fee|zero fee|free of cost|without (any )?fee|muft|मुफ्त|लाइफटाइम"),
-            ("premium", r"premium|10,?000|ten thousand|das hazaa?r|any fee|high(er)? fee|don'?t mind (paying|the fee)"),
+            ("ltf", r"lifetime|life time|no (annual |joining )?fee|zero fee|free of cost|without (any )?fee|फ्री|कोई (भी )?(सालाना |वार्षिक )?फ़?फीस नहीं|फ़ीस नहीं|muft|मुफ्त|लाइफटाइम"),
+            ("premium", r"premium|10,?000|ten thousand|das hazaa?r|any fee|high(er)? fee|don'?t mind (paying|the fee)|प्रीमियम|दस हज़ार|दस हजार"),
             ("mid", r"2,?500|two and a half|two thousand|dhai|ढाई|\bmid\b|medium"),
             ("low", r"\blow\b|1,?000|one thousand|small|minimal|cheap|nominal|hazaa?r|हज़ार|kam|कम|500|five hundred")],
-    "reward": [("personalised", r"choose|pick|custom|categor|own|personal|pack"),
+    "reward": [("personalised", r"choose|pick|custom|categor|own|personal|pack|अपनी पसंद|चुन|कैटेगरी|श्रेणी|मर्चेंट|पैक|apni pasand|chun"),
                ("cashback", r"cash ?back|कैशबैक|savings|discount"),
                ("points", r"point|पॉइंट|प्वाइंट"),
-               ("lifestyle", r"lounge|lifestyle|privilege|experience|perk"),
-               ("simple", r"simple|basic|no.?fuss|anything|any is fine|doesn'?t matter|आसान|सरल|सिंपल|कोई भी"),
+               ("lifestyle", r"lounge|lifestyle|privilege|experience|perk|membership|लाउंज|लाइफस्टाइल|प्रिविलेज|मेंबरशिप|सदस्यता"),
+               ("simple", r"simple|basic|no.?fuss|anything|any is fine|doesn'?t matter|फ़र्क नहीं|फर्क नहीं|परवाह नहीं|आसान|सरल|सिंपल|कोई भी"),
                ("points", r"reward|रिवॉर्ड")],
-    "travel_scope": [("international", r"abroad|international|foreign|overseas|videsh|विदेश|bahar|both"),
-                     ("domestic", r"india|domestic|within|desh|देश|local")],
+    "travel_scope": [("international", r"abroad|international|foreign|overseas|अंतरराष्ट्रीय|अंतर्राष्ट्रीय|इंटरनेशनल|बाहर|videsh|विदेश|bahar|both"),
+                     ("domestic", r"india|domestic|within|भारत|घरेलू|डोमेस्टिक|desh|देश|local")],
     "employment": [("self_employed", r"self|business|own (firm|company|shop|practice|clinic)|freelanc|consult|shop|dukaan|vyapar|"
-                                     r"व्यापार|बिज़नेस|professional|practice|entrepreneur"),
+                                     r"व्यापार|बिज़नेस|बिजनेस|व्यवसाय|खुद का|अपना (काम|कारोबार)|सेल्फ|स्वरोजगार|दुकान|professional|practice|entrepreneur"),
                    ("salaried", r"salar|job|employ|work(ing)? (at|for|in|with)|naukri|नौकरी|service|company|"
-                                r"government|govt|sarkari|सरकारी|corporate|mnc|private")],
-    "govt_employee": [(True, r"government|govt|sarkari|सरकारी|psu|public sector|central|state"),
-                      (False, r"private|pvt|mnc|company|corporate|प्राइवेट|startup")],
-    "travel_freq": [("frequent", r"every (month|week)|monthly|weekly|almost every|frequent|very often|har mahin|हर महीने|all the time|a lot"),
-                    ("regular", r"few months|every (two|three|four|2|3|4)|quarter|regular|four|five|six|3.?4|4.?5|often"),
-                    ("occasional", r"once|twice|rare|occasional|1.?2|one or two|sometimes|kabhi|saal mein|साल में")],
+                                r"government|govt|sarkari|सरकारी|corporate|mnc|private|सैलरी|नौकरी|वेतन|कंपनी|कर्मचारी|प्राइवेट|ऑफिस|दफ्तर|सरकार")],
+    "govt_employee": [(True, r"government|govt|sarkari|सरकारी|psu|public sector|central|state|गवर्नमेंट|सरकार"),
+                      (False, r"private|pvt|mnc|company|corporate|निजी|कंपनी|प्राइवेट|startup")],
+    "travel_freq": [("frequent", r"every (month|week)|monthly|weekly|almost every|frequent|very often|har mahin|हर महीने|हर हफ्ते|all the time|a lot"),
+                    ("regular", r"few months|every (two|three|four|2|3|4)|quarter|regular|four|five|six|3.?4|4.?5|often|कुछ महीने|हर (दो|तीन)|दो.?तीन महीने|दो या तीन|अक्सर"),
+                    ("occasional", r"once|twice|rare|occasional|1.?2|one or two|sometimes|कभी.?कभी|एक या दो बार|kabhi|saal mein|साल में")],
 }
 
 
 def parse_answer(slot: str, text: str, employment: str | None = None):
     """Deterministic parse of an answer to the engine's own question (None if unclear)."""
     if slot == "spend":
-        amt = parse_amount(text)
+        if income_only(text):
+            return None  # "my salary is 45,000" answers income, not spend
+        if re.search(r"\bfees?\b|फ़?फीस|फ़ीस|joining|annual fee|सालाना फ|वार्षिक", text, re.I) and not re.search(SPEND_WORDS, text, re.I):
+            return None  # "fee up to 1,000" answers the fee question, not spend
+        amt = pick_amount(text, "spend")
         return amount_band(amt, slot) if amt else None
     if slot == "income":
-        amt = parse_amount(text)
+        amt = pick_amount(text, "income")
         return amount_band(monthly_income(amt, text, employment), "income") if amt else None
     if slot == "age":
         return parse_age(text)
+    if slot == "fee" and not re.search(CHOICES["fee"][1][1], text or "", re.I):  # an amount beats keywords
+        band = fee_from_amount(text)
+        if band:
+            return band
     for value, pattern in CHOICES.get(slot, []):
         if re.search(pattern, text or "", re.I):
             return value
@@ -296,7 +378,7 @@ def auto_fill(p: "Profile", customer_text: str) -> list[str]:
     if p.prior_pixel is None and re.search(PRIOR_PIXEL_NO, text, re.I):
         p.prior_pixel = False
         filled.append("prior_pixel")
-    non_pixel = CARD_WORDS.replace("pixel|", "")
+    non_pixel = CARD_WORDS.replace("pixel|", "").replace("infinia|", "")  # "no INFINIA invitation" is not "no HDFC card"
     if p.has_hdfc is None and re.search(rf"\b(don'?t|do not|never|no) (have|had|held|hold)? ?(a |any )?({non_pixel})", text, re.I):
         p.has_hdfc = False
         filled.append("has_hdfc")
@@ -307,14 +389,29 @@ def auto_fill(p: "Profile", customer_text: str) -> list[str]:
     if p.prior_pixel is not True and re.search(PRIOR_PIXEL_YES, text, re.I) and not re.search(PRIOR_PIXEL_NO, text, re.I):
         p.prior_pixel = True
         filled.append("prior_pixel")
+    if p.need is None:  # the main need is often volunteered before it is asked
+        v = parse_answer("need", text)
+        if v is not None:
+            p.need = v
+            filled.append("need")
     last = p.asked[-1] if p.asked else None
     if last == "prior_pixel" and p.prior_pixel is True:
         return filled
+    if last == "has_hdfc" and p.has_hdfc is None and re.search(r"pixel|पिक्सेल|पिक्सल|infinia|invit|इनफिनिया|आमंत्रण", text, re.I) and \
+            not re.search(r"millennia|regalia|freedom|money ?back|diners", text, re.I):
+        return filled  # they answered about PIXEL, not about holding an HDFC card now
     if last in YES_NO_SLOTS and getattr(p, last) is None:
         yes, no = bool(re.search(YES, text, re.I)), bool(re.search(NO, text, re.I))
         if yes != no and "not sure" not in text and "maybe" not in text:
             setattr(p, last, yes)
             filled.append(last)
+    if last == "spend" and p.spend is None and p.income is None and income_only(text):
+        v = parse_answer("income", text, p.employment)
+        if v is not None:
+            p.income = v
+            filled.append("income")
+    if last in YES_NO_SLOTS:
+        pass
     elif last in CHOICES or last in ("spend", "income", "age"):
         if getattr(p, last) is None:
             v = parse_answer(last, text, p.employment)
@@ -324,8 +421,16 @@ def auto_fill(p: "Profile", customer_text: str) -> list[str]:
     return filled
 
 
+NEED_WORDS = (r"everyday|daily|fuel|petrol|bill|recharge|grocer|supermarket|kirana|household|online|amazon|flipkart|myntra|"
+              r"shopping|dining|restaurant|food|swiggy|zomato|movie|travel|flight|hotel|trip|upi|qr|scan|premium|luxury|"
+              r"lounge|golf|concierge|rozmarra|khana|ghar|रोज़|रोज|किराना|किराने|घर|ऑनलाइन|शॉपिंग|खाना|खाने|रेस्टोरेंट|"
+              r"फ़िल्म|फिल्म|मूवी|यात्रा|ट्रैवल|सफ़र|फ्लाइट|होटल|यूपीआई|स्कैन|प्रीमियम|लग्ज़री|पेट्रोल|बिल|रिचार्ज")
+
+
 def has_evidence(slot: str, customer_text: str, last_asked: str | None) -> bool:
-    if slot in ("need", "spend") or slot == last_asked or slot not in EVIDENCE:
+    if slot == "need":
+        return bool(re.search(NEED_WORDS, customer_text or "", re.I))
+    if slot == "spend" or slot == last_asked or slot not in EVIDENCE:
         return True
     return bool(re.search(EVIDENCE[slot], customer_text or "", re.I))    # hard ceiling observed in tests (basics + follow-ups + prerequisites)
 
@@ -533,8 +638,10 @@ def _could_change_winner(slot: str, p: Profile, top: str) -> bool:
 
 def no_card_reason(p: Profile) -> str:
     if p.age == "under_21":
-        return ("Not eligible yet: HDFC's minimum age is 21. Say so kindly; mention an add-on card on a parent's "
-                "HDFC credit card as an option (bank confirms), and offer to talk again later.")
+        return ("Not eligible yet: HDFC Bank's minimum age is 21 for EVERY credit card, not only PIXEL. Say plainly that "
+                "no HDFC credit card is available before 21, mention an add-on card on a parent's HDFC credit card as an "
+                "option (bank confirms), and offer to talk again after their 21st birthday. If they ask about any other "
+                "card, the answer is still no: say it in one short line and close politely, do not repeat the explanation.")
     if p.age == "over_65" or (p.age == "61_65" and p.employment == "salaried"):
         return ("Outside the published age range (salaried 21 to 60, self-employed 21 to 65). Say so kindly; an add-on "
                 "card on a family member's HDFC card may be possible, the bank confirms. Offer an advisor callback.")
@@ -542,7 +649,8 @@ def no_card_reason(p: Profile) -> str:
         return ("Income is below the published minimum for the cards that fit. Say so honestly and mention that PIXEL "
                 "Play has a fixed-deposit-backed option with separate eligibility, which the bank confirms. Offer an "
                 "advisor callback.")
-    return "No card fits the stated requirements. Say so honestly and offer a callback with an advisor."
+    return ("No card fits the stated requirements. Say so honestly and offer a callback with an advisor. If they ask "
+            "again, answer in one short line and close politely; never invent another card.")
 
 
 def next_step(p: Profile) -> dict:

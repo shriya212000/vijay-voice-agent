@@ -169,4 +169,5 @@ async def main() -> None:
     print(f"\n{passed}/{total} conversations ended with the right card after the right questions")
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
